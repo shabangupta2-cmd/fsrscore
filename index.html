@@ -1,0 +1,2477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Powered EMI Locker Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        
+        <header class="dashboard-top-bar">
+            <!-- <div class="profile-section">
+                  <div class="action-icon-wrapper"><i class="fas fa-user-circle"></i></div>
+                  <span class="greeting-text">Hello, Sandesh</span>
+            </div> -->
+
+<!--  -->
+
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+<div class="profile-section" onclick="openProfilePop()">
+    <div class="action-icon-wrapper"><i class="fas fa-user-circle"></i></div>
+    <span class="greeting-text">Hello, Sandesh</span>
+</div>
+
+<div class="profilepop-modal-backdrop" id="profilepop-modal">
+    <div class="profilepop-modal-content">
+        
+        <div class="profilepop-modal-header">
+            <h2 class="profilepop-header-title">Profile Details</h2>
+            <button class="profilepop-close-btn" onclick="closeProfilePop()">&times;</button>
+        </div>
+
+        <div class="profilepop-image-container">
+            <img src="c8cd9002a6edbf84f1e42a182eb00797.jpg" alt="Profile Picture" class="profilepop-profile-img">
+            <div class="profilepop-camera-icon">
+                <i class="fas fa-camera"></i>
+            </div>
+        </div>
+
+        <form class="profilepop-details-grid">
+            <div class="profilepop-input-group profilepop-col-span-1">
+                <label class="profilepop-label" for="profilepop-name">Name</label>
+                <input class="profilepop-input" type="text" id="profilepop-name" value="Sandesh" readonly>
+            </div>
+            <div class="profilepop-input-group profilepop-col-span-1">
+                <label class="profilepop-label" for="profilepop-mobile">Mobile</label>
+                <input class="profilepop-input" type="tel" id="profilepop-mobile" value="917000590451" readonly>
+            </div>
+
+            <div class="profilepop-input-group profilepop-col-span-1">
+                <label class="profilepop-label" for="profilepop-email">Email</label>
+                <input class="profilepop-input" type="email" id="profilepop-email" value="sandesh@gmail.com" readonly>
+            </div>
+            <div class="profilepop-input-group profilepop-col-span-1">
+                <label class="profilepop-label" for="profilepop-distributor-name">Distributor Name</label>
+                <input class="profilepop-input" type="text" id="profilepop-distributor-name" value="Galaxy Marketing" readonly>
+            </div>
+
+            <div class="profilepop-input-group profilepop-col-span-1">
+                <label class="profilepop-label" for="profilepop-distributor-company">Distributor Company Name</label>
+                <input class="profilepop-input" type="text" id="profilepop-distributor-company" value="Ashish Jain" readonly>
+            </div>
+            <div class="profilepop-input-group profilepop-col-span-1">
+                <label class="profilepop-label" for="profilepop-postal-code">Postal Code</label>
+                <input class="profilepop-input" type="text" id="profilepop-postal-code" value="452001" readonly>
+            </div>
+            
+            <div class="profilepop-input-group profilepop-col-span-1">
+                <label class="profilepop-label" for="profilepop-shop-name">Shop Name</label>
+                <input class="profilepop-input" type="text" id="profilepop-shop-name" value="Fsr demo" readonly>
+            </div>
+            
+            <div class="profilepop-input-group profilepop-col-span-1">
+                <label class="profilepop-label" for="profilepop-address">Address</label>
+                <input class="profilepop-input" type="text" id="profilepop-address" value="[Full Address]" readonly>
+            </div>
+
+
+
+             <div class="profilepop-input-group profilepop-col-span-1">
+                <label class="profilepop-label" for="profilepop-address">State</label>
+                <input class="profilepop-input" type="text" id="profilepop-address" value="Mp" readonly>
+            </div>
+
+
+
+             <div class="profilepop-input-group profilepop-col-span-1">
+                <label class="profilepop-label" for="profilepop-address">Address</label>
+                <input class="profilepop-input" type="text" id="profilepop-address" value="indore" readonly>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Function to open the modal
+    function openProfilePop() {
+        const modal = document.getElementById('profilepop-modal');
+        // We set display to 'flex' because our CSS uses it for centering
+        modal.style.display = 'flex'; 
+    }
+
+    // Function to close the modal
+    function closeProfilePop() {
+        const modal = document.getElementById('profilepop-modal');
+        modal.style.display = 'none';
+    }
+
+    // Event Listener for clicking outside the modal content
+    document.addEventListener('DOMContentLoaded', (event) => {
+        const profileModal = document.getElementById('profilepop-modal');
+        
+        if (profileModal) {
+            // Add a click listener to the backdrop
+            profileModal.addEventListener('click', function(event) {
+                // If the element clicked is the backdrop itself (not the content inside it)
+                if (event.target === profileModal) {
+                    closeProfilePop();
+                }
+            });
+        }
+    });
+</script>
+            <!--  -->
+            <div class="top-bar-actions">
+<div class="action-icon-wrapper" onclick="document.getElementById('support-modal-container').style.display='flex'">
+    <i class="fas fa-user-circle"></i> </div>
+
+<div id="support-modal-container" class="support-modal-overlay" style="display:none;" onclick="supportCloseModal(event)">
+    <div class="support-modal-content" onclick="event.stopPropagation()">
+        
+        <span class="support-close-btn" onclick="document.getElementById('support-modal-container').style.display='none'">✖</span>
+
+        <div class="support-header">
+            <span class="support-back-btn" onclick="document.getElementById('support-modal-container').style.display='none'"><</span>
+            <span class="support-title">24/7 Support</span>
+        </div>
+
+        <div class="support-main-card">
+            <div class="support-headset-icon-wrapper">
+                <i class="fas fa-user-circle" class="support-headset-img"></i>
+            </div>
+            
+            <h3 class="support-call-heading">Call Us Now</h3>
+            
+            <div class="support-contact-list">
+                <div class="support-contact-item">
+                    <i class="support-phone-icon">📞</i>
+                    <span class="support-number">7000590451</span>
+                      <i class="fab fa-whatsapp support-whatsapp-icon"></i>
+                        <i class="support-whatsapp-icon"></i> 
+                    </a>
+                </div>
+                <div class="support-contact-item">
+                    <i class="support-phone-icon">📞</i>
+                    <span class="support-number">8957784576</span>
+                       <i class="fab fa-whatsapp support-whatsapp-icon"></i>
+                        <i class="support-whatsapp-icon"></i>
+                     </a>
+                </div>
+                <div class="support-contact-item">
+                    <i class="support-phone-icon">📞</i>
+                    <span class="support-number">9009231633</span>
+                      <i class="fab fa-whatsapp support-whatsapp-icon"></i>
+                        <i class="support-whatsapp-icon"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <a href="mailto:support@fsrscore.com" class="support-email-link">
+             <i class="fas fa-envelope support-mail-icon"></i>
+            <span class="support-email-text">support@fsrscore.com</span>
+        </a>
+        
+        <div class="support-timing-box">
+ <i class="fas fa-clock support-clock-icon"></i>            <span class="support-time-text">9:00 To 7:00</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    function supportCloseModal(event) {
+        // अगर क्लिक इवेंट सीधे ओवरले पर हुआ है (पॉपअप कंटेंट पर नहीं)
+        if (event.target.id === 'support-modal-container') {
+            document.getElementById('support-modal-container').style.display = 'none';
+        }
+    }
+</script>  
+<!-- ================================================================= -->
+<div class="action-icon-wrapper"><i class="fas fa-volume-up"></i></div>
+<div class="action-icon-wrapper"><i class="fas fa-sign-out-alt"></i></div>
+<div class="emi-button">EMI</div>
+
+<div id="emiPopupModal" class="emi-modal-overlay emi-hidden">
+    <div class="emi-modal-content">
+
+        <div class="emi-header-bar">
+            <div class="emi-header-left">
+                <button class="emi-back-button" onclick="closeEmiPopup()">
+                    &lt;
+                </button> 
+                <h1 class="emi-header-title">Upcoming EMI</h1>
+            </div>
+            
+            <button class="emi-close-button" onclick="closeEmiPopup()">
+                &times; 
+            </button>
+        </div>
+        
+        <div class="emi-search-container">
+            <span class="emi-search-icon">🔍</span> 
+            <input type="text" placeholder="Search Customers" class="emi-search-input">
+        </div>
+
+        <div class="emi-no-data-main">
+            <div class="emi-no-data-illustration">
+                <div class="emi-illustration-graphic">
+                    <div class="emi-user-icon"><i class="fas fa-user"></i></div> 
+                    <div class="emi-speech-bubble">No Data Found</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Function to open the modal
+function openEmiPopup() {
+    document.getElementById('emiPopupModal').classList.remove('emi-hidden');
+    document.body.style.overflow = 'hidden'; 
+}
+
+// Function to close the modal
+function closeEmiPopup() {
+    document.getElementById('emiPopupModal').classList.add('emi-hidden');
+    document.body.style.overflow = '';
+}
+
+// Logic for Modal Overlay Click (पॉपअप के बाहर क्लिक)
+document.getElementById('emiPopupModal').addEventListener('click', function(event) {
+    // Check if the click occurred directly on the overlay (not its children like modal-content)
+    if (event.target === this) {
+        closeEmiPopup();
+    }
+});
+
+// Attach the open function to the EMI button
+document.querySelector('.emi-button').addEventListener('click', openEmiPopup);
+
+// Initial state: ensure the modal is hidden when the page loads
+document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('emiPopupModal').classList.add('emi-hidden');
+});
+</script>
+
+
+<!-- ================================================================================= -->
+
+            </div>
+        </header>
+
+       
+          <div class="slider-container">
+    <div class="slider-wrapper">
+        <img src="ac15dae3e1ebe1a151b26de806db9999.jpg" alt="Slider Image 1" class="slider-img">
+        <img src="d1340512dffa04f71962b6b5a0cfad96.jpg" alt="Slider Image 2" class="slider-img">
+        <img src="c8cd9002a6edbf84f1e42a182eb00797.jpg" alt="Slider Image 3" class="slider-img">
+    </div>
+</div>
+
+
+<!-- ==================================================================== -->
+
+
+
+<div class="summary-button-container"> 
+        <button id="summaryButton" class="summary-toggle-button"> 
+            Summary 
+        </button> 
+    </div> 
+
+    <div id="summaryPanel" class="summary-panel summary-panel-closed"> 
+        <div class="summary-panel-content"> 
+            <div class="summary-data-blocks-container"> 
+                
+                <div class="summary-data-block"> 
+                    <div class="summary-icon-wrapper"></div> 
+                    <div class="summary-label">EMI Locker Balance</div> 
+                    <div class="summary-value">4</div> 
+                </div> 
+
+                <div class="summary-data-block"> 
+                    <div class="summary-icon-wrapper"></div> 
+                    <div class="summary-label">Freedom Balance</div> 
+                    <div class="summary-value">8</div> 
+                </div> 
+
+                <div class="summary-data-block"> 
+                    <div class="summary-icon-wrapper"></div> 
+                    <div class="summary-label">Total Apple Balance</div> 
+                    <div class="summary-value">0</div> 
+                </div> 
+
+                <div class="summary-data-block"> 
+                    <div class="summary-icon-wrapper"></div> 
+                    <div class="summary-label">EMI Locker Balance</div> 
+                    <div class="summary-value">4</div> 
+                </div> 
+
+                <div class="summary-data-block"> 
+                    <div class="summary-icon-wrapper"></div> 
+                    <div class="summary-label">Freedom Balance</div> 
+                    <div class="summary-value">8</div> 
+                </div> 
+
+                <div class="summary-data-block"> 
+                    <div class="summary-icon-wrapper"></div> 
+                    <div class="summary-label">Total Apple Balance</div> 
+                    <div class="summary-value">0</div> 
+                </div> 
+
+                <div class="summary-data-block"> 
+                    <div class="summary-icon-wrapper"></div> 
+                    <div class="summary-label">EMI Locker Balance</div> 
+                    <div class="summary-value">4</div> 
+                </div> 
+
+                <div class="summary-data-block"> 
+                    <div class="summary-icon-wrapper"></div> 
+                    <div class="summary-label">Freedom Balance</div> 
+                    <div class="summary-value">8</div> 
+                </div> 
+
+                <div class="summary-data-block"> 
+                    <div class="summary-icon-wrapper"></div> 
+                    <div class="summary-label">Total Apple Balance</div> 
+                    <div class="summary-value">0</div> 
+                </div> 
+                </div> 
+        </div> 
+    </div> 
+<script> 
+    document.addEventListener('DOMContentLoaded', () => { 
+        const summaryButton = document.getElementById('summaryButton'); 
+        const summaryPanel = document.getElementById('summaryPanel'); 
+
+        // 1. Summary Button Toggle Functionality (जैसा पहले था)
+        summaryButton.addEventListener('click', () => { 
+            const isClosed = summaryPanel.classList.contains('summary-panel-closed'); 
+
+            if (isClosed) { 
+                summaryPanel.classList.remove('summary-panel-closed'); 
+                summaryPanel.classList.add('summary-panel-open'); 
+            } else { 
+                summaryPanel.classList.remove('summary-panel-open'); 
+                summaryPanel.classList.add('summary-panel-closed'); 
+            } 
+        }); 
+
+        // 2. New Functionality: Click Outside to Close the Panel
+        document.addEventListener('click', (event) => {
+            // panel खुला है या नहीं, इसकी जांच करें
+            const isPanelOpen = summaryPanel.classList.contains('summary-panel-open');
+
+            // जाँच करें कि क्लिक, बटन या पैनल के अंदर हुआ है या नहीं
+            const isClickInsidePanelOrButton = summaryPanel.contains(event.target) || summaryButton.contains(event.target);
+
+            // यदि पैनल खुला है और क्लिक पैनल या बटन के बाहर हुआ है
+            if (isPanelOpen && !isClickInsidePanelOrButton) {
+                // पैनल बंद करें
+                summaryPanel.classList.remove('summary-panel-open'); 
+                summaryPanel.classList.add('summary-panel-closed');
+            }
+        });
+    }); 
+</script>
+</body> 
+</html>
+<!-- ------------------------------------------------------------------------ -->
+      
+
+        <main class="dashboard-main-content">
+          
+            
+            <div class="section-container anti-theft-section">
+              
+               <div class="button-container">
+                 <button class="freedom-anti-theft-button">Freedom-Anti Theft</button>
+               </div>
+                <div class="card-grid">
+                    <div class="dashboard-card anti-theft-card">
+                        <div class="card-icon-wrapper"><i class="fas fa-user-circle"></i></div>
+                        <p class="card-text">Add Advance Customer</p>
+                    </div>
+                   <div class="dashboard-card share-apk-card">
+    <div class="card-icon-wrapper"><i class="fas fa-share-alt"></i></div>
+    <p class="card-text">QR Code 3.0</p>
+</div>
+
+
+<div class="dashboard-card" id="customer-list-card">
+    <div class="card-icon-wrapper"><i class="fas fa-list"></i></div>
+    <p class="card-text">Customer List </p>
+</div>
+
+
+                </div>
+            </div>
+<!-- ========================================================================= -->
+
+<!-- =================================================================== -->
+
+            <div class="section-container i-locker-section">
+     <div class="section-header">
+
+
+         <div class="button-container">
+        <button class="freedom-anti-theft-button2">i-Locker For Apple</button>
+        </div>
+                   
+        </div>
+                <div class="card-grid">
+                     <div class="dashboard-card1"  onclick="togglelockerPopup()">
+                   <div class="card-icon-wrapper"><i class="fas fa-user-circle"></i></div>
+                   <p class="card-text">Add New I-Locker</p>
+                   </div>
+     <div class="dashboard-card1 anti-theft-card5" onclick="togglePopup5()">
+    <div class="card-icon-wrapper"><i class="fas fa-list"></i></div>
+    <p class="card-text">Inactive I-Locker List</p>
+</div>
+     <div class="dashboard-card1 anti-theft-card5" onclick="togglePopup6()">
+                        <div class="card-icon-wrapper"><i class="fas fa-list-alt"></i></div>
+                        <p class="card-text">Active I-Locker List</p>
+                    </div>
+                </div>
+            </div>
+
+<!-- ================================================================================================================== -->
+
+
+
+<div id="lockerModal" class="lockerModalBackdrop lockerHidden">
+    <div class="lockerModalContent">
+        <div class="lockerModalHeader">
+            <button class="lockerModalCloseButton" onclick="togglelockerPopup()">
+                <i class="fas fa-arrow-left"></i> </button>
+            <h2 class="lockerModalTitle">Add Freedom Customer New</h2>
+        </div>
+        
+        <form class="lockerFormContainer">
+            
+            <div class="lockerInputRow">
+                <div class="lockerInputGroup">
+                    <label class="lockerLabel" for="deviceType">Select Device Type</label>
+                    <input type="text" id="deviceType" class="lockerInput" placeholder="New Device">
+                </div>
+                <div class="lockerInputGroup">
+                    <label class="lockerLabel" for="customerName">Name</label>
+                    <input type="text" id="customerName" class="lockerInput" placeholder="Enter Your Name">
+                </div>
+            </div>
+
+            <div class="lockerInputRow">
+                <div class="lockerInputGroup">
+                    <label class="lockerLabel" for="mobileNumber">Mobile Number</label>
+                    <input type="text" id="mobileNumber" class="lockerInput" placeholder="Enter Mobile Number">
+                </div>
+                <div class="lockerInputGroup">
+                    <label class="lockerLabel" for="email">Email</label>
+                    <input type="email" id="email" class="lockerInput" placeholder="Please Enter Email">
+                </div>
+            </div>
+
+            <div class="lockerInputRow">
+                <div class="lockerInputGroup">
+                    <label class="lockerLabel" for="guarantorName">Guarantor Name</label>
+                    <input type="text" id="guarantorName" class="lockerInput" placeholder="Enter Your Guarantor Name">
+                </div>
+                <div class="lockerInputGroup">
+                    <label class="lockerLabel" for="guarantorMobile">Guarantor Mobile</label>
+                    <input type="text" id="guarantorMobile" class="lockerInput" placeholder="Enter Guarantor Mobile Number">
+                </div>
+            </div>
+
+            <div class="lockerInputRow">
+                <div class="lockerInputGroup">
+                    <label class="lockerLabel" for="imei1">First Imei Number</label>
+                    <div class="lockerImeiInputWrapper">
+                        <input type="text" id="imei1" class="lockerInput lockerImeiInput" placeholder="Please Enter Imei">
+                        <button type="button" class="lockerScanButton">
+                            Scan <i class="fas fa-info-circle"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="lockerInputGroup">
+                    <label class="lockerLabel" for="imei2">Second Imei Number</label>
+                    <div class="lockerImeiInputWrapper">
+                        <input type="text" id="imei2" class="lockerInput lockerImeiInput" placeholder="Please Enter Imei">
+                        <button type="button" class="lockerScanButton">
+                            Scan <i class="fas fa-info-circle"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lockerInputRow lockerFullWidthRow">
+                <div class="lockerInputGroup lockerFullWidth">
+                    <label class="lockerLabel" for="address">Address</label>
+                    <input type="text" id="address" class="lockerInput" placeholder="Please Enter Address">
+                </div>
+            </div>
+
+            <div class="lockerTermsCheck">
+                <input type="checkbox" id="termsCheck" class="lockerCheckbox">
+                <label for="termsCheck" class="lockerTermsLabel">I agree to the terms & condition</label>
+            </div>
+
+            <div class="lockerSubmitButtonContainer">
+                <button type="submit" class="lockerSubmitButton">Submit</button>
+            </div>
+            
+        </form>
+    </div>
+</div>
+<script>
+    /**
+     * Toggles the visibility of the Add New I-Locker Modal.
+     * This function is used by the card click and the close button.
+     */
+    function togglelockerPopup() {
+        const modal = document.getElementById('lockerModal');
+        // Toggle the 'lockerHidden' class to show/hide the modal
+        modal.classList.toggle('lockerHidden');
+    }
+</script>
+
+              <!-- ===================================================================================================== -->
+              
+
+  <div class="section-container i-locker-section">
+     <div class="section-header">
+
+
+      <div class="button-container">
+                <button class="freedom-anti-theft-button3">EMI Locker For New Android Phone</button>
+              </div>  
+        </div>
+                <div class="card-grid">
+                     <!-- <div class="dashboard-card1 add-locker-popup-card">
+                   <div class="card-icon-wrapper"><i class="fas fa-user-circle"></i></div>
+                   <p class="card-text">Add Advance Customer </p>
+                   </div> -->
+
+
+                   <div class="dashboard-card1 " onclick="togglePopAdvanceCustomer()">
+    <div class="card-icon-wrapper"><i class="fas fa-user-circle"></i></div>
+    <p class="card-text">Add Advance Customer </p>
+</div>
+    <div class="dashboard-card1 share-apk-card" onclick="electrotogglepop()">
+        <div class="card-icon-wrapper"><i class="fas fa-list"></i></div>
+        <p class="card-text">QR Code 3.0</p>
+    </div>
+     <div class="dashboard-card1 anti-theft-card5" onclick="togglePopup5()">
+                        <div class="card-icon-wrapper"><i class="fas fa-list-alt"></i></div>
+                        <p class="card-text">Customer List</p>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+
+
+            <!-- ===================================================================================== -->
+
+
+
+
+              <div class="section-container i-locker-section">
+     <div class="section-header">
+
+
+         <div class="button-container">
+        <button class="freedom-anti-theft-button2" >Other option</button>
+        </div>
+                   
+        </div>
+                <div class="card-grid1">
+                 
+
+  <div class="dashboard-card1 anti-theft-card5" onclick="togglebusiPopup5()">
+    <div class="card-icon-wrapper"><i class="fas fa-list"></i></div>
+    <p class="card-text">Business Analytics</p>
+</div>
+<div class="dashboard-card1 anti-theft-card5" onclick="toggleinvoicePopup5()">
+    <div class="card-icon-wrapper"><i class="fas fa-list"></i></div>
+    <p class="card-text">Invoice</p>
+</div>
+<div class="dashboard-card1 anti-theft-card5" onclick="toggleMpinPopup()">
+    <div class="card-icon-wrapper"><i class="fas fa-list"></i></div>
+    <p class="card-text">Change Mpin</p>
+
+</div>
+
+
+
+
+
+  <div class="dashboard-card1 anti-theft-card5" onclick="togglebulkPopup()">
+    <div class="card-icon-wrapper"><i class="fas fa-list"></i></div>
+    <p class="card-text">Bulk Lock</p>
+</div>
+<div class="dashboard-card1 anti-theft-card5" onclick="togglesendPopup()">
+    <div class="card-icon-wrapper"><i class="fas fa-list"></i></div>
+    <p class="card-text">Send Notification</p>
+</div>
+<div class="dashboard-card1 anti-theft-card5" onclick="toggleComplaintpoppup()">
+    <div class="card-icon-wrapper"><i class="fas fa-list"></i></div>
+    <p class="card-text">Complaint & Feedback</p>
+
+</div>
+
+
+
+  <div class="dashboard-card1 anti-theft-card5" onclick="toggletopupPopup()">
+    <div class="card-icon-wrapper"><i class="fas fa-list"></i></div>
+    <p class="card-text">Top Up History</p>
+</div>
+
+
+
+<!-- ============================================================================ -->
+
+
+                </div>
+            </div>
+        </main>
+
+<!-- ------------------------------------------------------------------------------ -->
+
+<div id="topupHistoryModal" class="topupModalBackdrop topupHidden">
+    <div class="topupModalContent">
+        <div class="topupModalHeader">
+            <button class="topupModalCloseButton" onclick="toggletopupPopup()">
+                <i class="fas fa-arrow-left"></i> </button>
+            <h2 class="topupModalTitle">Top Up History</h2>
+        </div>
+        
+        <p class="topupTotalResults">Total Results : 14</p>
+
+        <div class="topupTransactionList">
+            
+            <div class="topupTransactionCard">
+                <div class="topupTransactionRow">
+                    <span class="topupTransactionLabel">Transaction Number</span>
+                    <span class="topupTransactionDate">22-09-2025 17:54:13</span>
+                </div>
+                <div class="topupTransactionRow topupUserDetailRow">
+                    <div class="topupUserColumn">
+                        <span class="topupUserLabel">From</span>
+                        <span class="topupUserName">Ashish Jain (Galaxy Marketing)</span>
+                    </div>
+                    <div class="topupUserColumn topupToColumn">
+                        <span class="topupUserLabel">To</span>
+                        <span class="topupUserName">Sandesh (Fsr demo)</span>
+                    </div>
+                </div>
+                <div class="topupPointsRow">
+                    <span class="topupPointsValue">Points</span>
+                    <span class="topupPointsValue topupCrValue">5 Cr</span>
+                </div>
+            </div>
+
+            <div class="topupTransactionCard">
+                <div class="topupTransactionRow">
+                    <span class="topupTransactionLabel">Transaction Number</span>
+                    <span class="topupTransactionDate">13-09-2025 15:34:32</span>
+                </div>
+                <div class="topupTransactionRow topupUserDetailRow">
+                    <div class="topupUserColumn">
+                        <span class="topupUserLabel">From</span>
+                        <span class="topupUserName">Ashish Jain (Galaxy Marketing)</span>
+                    </div>
+                    <div class="topupUserColumn topupToColumn">
+                        <span class="topupUserLabel">To</span>
+                        <span class="topupUserName">Sandesh (Fsr demo)</span>
+                    </div>
+                </div>
+                <div class="topupPointsRow">
+                    <span class="topupPointsValue">Points</span>
+                    <span class="topupPointsValue topupCrValue">10 Cr</span>
+                </div>
+            </div>
+            
+            </div>
+    </div>
+</div>
+
+
+
+
+<script>
+    /**
+     * Toggles the visibility of the Top Up History Modal.
+     * This function is used by both the original card click and the close button.
+     */
+    function toggletopupPopup() {
+        const modal = document.getElementById('topupHistoryModal');
+        // Toggle the 'topupHidden' class to show/hide the modal
+        modal.classList.toggle('topupHidden');
+    }
+    
+    // Optional: Close modal if user clicks outside the modal content (on the backdrop)
+    // document.getElementById('topupHistoryModal').addEventListener('click', function(e) {
+    //     if (e.target.classList.contains('topupModalBackdrop')) {
+    //         toggletopupPopup();
+    //     }
+    // });
+</script>
+<!-- ===================================================================================== -->
+
+<!-- <div id="bulkModal" class="bulkModalContainer">
+    <div class="bulkModalContent">
+        <div class="bulkModalHeader">
+            <span class="bulkCloseButton" onclick="togglebulkPopup()">&times;</span>
+            <h2 class="bulkModalTitle">Multiple Lock</h2>
+        </div>
+        
+        <div class="bulkSearchWrapper">
+            <input type="text" class="bulkSearchInput" placeholder="Search Customers">
+            <button class="bulkSearchIcon"><i class="fas fa-search"></i></button>
+        </div>
+
+        <div class="bulkResultsInfo">
+            <p class="bulkTotalResults">Total Results : 8</p>
+            <button class="bulkFilterButton"><i class="fas fa-filter"></i></button>
+        </div>
+        
+        <div class="bulkCustomerList">
+            <div class="bulkCustomerItem">
+                <div class="bulkItemHeader">
+                    <span class="bulkDate">2025-09-22 17:54:32</span>
+                    <button class="bulkStatusButton bulkUnlocked">Unlocked</button>
+                    <input type="checkbox" class="bulkCheckbox">
+                    <span class="bulkArrow">&gt;</span>
+                </div>
+                <div class="bulkItemDetails">
+                    <p class="bulkDetailLine"><i class="fas fa-user bulkIcon"></i> TEST A</p>
+                    <p class="bulkDetailLine"><i class="fas fa-phone bulkIcon"></i> 9009231633</p>
+                    <p class="bulkDetailLine"><i class="fas fa-envelope bulkIcon"></i> testa@gmail.com</p>
+                    <p class="bulkDetailLine bulkIDLine"><i class="fas fa-id-card bulkIcon"></i> 1758543872116</p>
+                    <p class="bulkDetailLine bulkIDLine"><i class="fas fa-id-card bulkIcon"></i> 866072048656591</p>
+                </div>
+            </div>
+
+            <div class="bulkCustomerItem">
+                <div class="bulkItemHeader">
+                    <span class="bulkDate">2025-09-13 15:38:09</span>
+                    <button class="bulkStatusButton bulkUnlocked">Unlocked</button>
+                    <input type="checkbox" class="bulkCheckbox">
+                    <span class="bulkArrow">&gt;</span>
+                </div>
+                <div class="bulkItemDetails">
+                    <p class="bulkDetailLine"><i class="fas fa-user bulkIcon"></i> Abcd</p>
+                    <p class="bulkDetailLine"><i class="fas fa-phone bulkIcon"></i> 9900988088</p>
+                    <p class="bulkDetailLine"><i class="fas fa-envelope bulkIcon"></i> abcd1234@gmail.com</p>
+                    <p class="bulkDetailLine bulkIDLine"><i class="fas fa-id-card bulkIcon"></i> 1757758089213</p>
+                    <p class="bulkDetailLine bulkIDLine"><i class="fas fa-id-card bulkIcon"></i> 357309910478027</p>
+                </div>
+            </div>
+
+            <div class="bulkCustomerItem">
+                <div class="bulkItemHeader">
+                    <span class="bulkDate">2025-09-01 18:38:59</span>
+                    <button class="bulkStatusButton bulkUnlocked">Unlocked</button>
+                    <input type="checkbox" class="bulkCheckbox">
+                    <span class="bulkArrow">&gt;</span>
+                </div>
+                <div class="bulkItemDetails">
+                    <p class="bulkDetailLine"><i class="fas fa-user bulkIcon"></i> New</p>
+                    </div>
+            </div>
+        </div>
+        
+    </div>
+</div> -->
+
+
+<div id="bulkModal" class="bulkModalContainer">
+    <div class="bulkModalContent">
+        
+        <div class="bulkModalHeader">
+            <span class="bulkCloseButton" onclick="togglebulkPopup()">&times;</span>
+            <h2 class="bulkModalTitle">Multiple Lock</h2>
+        </div>
+        
+        <div class="bulkSearchWrapper">
+            <input type="text" class="bulkSearchInput" placeholder="Search Customers">
+            <button class="bulkSearchIcon"><i class="fas fa-search"></i></button>
+        </div>
+
+        <div class="bulkResultsInfo">
+            <p class="bulkTotalResults">Total Results : 8</p>
+            <button class="bulkFilterButton"><i class="fas fa-filter"></i></button>
+        </div>
+        
+        <div class="bulkCustomerList">
+            <div class="bulkCustomerItem">
+                <div class="bulkItemHeader">
+                    <span class="bulkDate">2025-09-22 17:54:32</span>
+                    <button class="bulkStatusButton bulkUnlocked">Unlocked</button>
+                    <input type="checkbox" class="bulkCheckbox">
+                    <!-- <span class="bulkArrow">&gt;</span> -->
+                </div>
+                <div class="bulkItemDetails">
+                    <p class="bulkDetailLine"><i class="fas fa-user bulkIcon"></i> TEST A</p>
+                    <p class="bulkDetailLine"><i class="fas fa-phone bulkIcon"></i> 9009231633</p>
+                    <p class="bulkDetailLine"><i class="fas fa-envelope bulkIcon"></i> testa@gmail.com</p>
+                    <p class="bulkDetailLine bulkIDLine"><i class="fas fa-id-card bulkIcon"></i> 1758543872116</p>
+                    <p class="bulkDetailLine bulkIDLine"><i class="fas fa-id-card bulkIcon"></i> 866072048656591</p>
+                </div>
+            </div>
+
+            <div class="bulkCustomerItem">
+                <div class="bulkItemHeader">
+                    <span class="bulkDate">2025-09-13 15:38:09</span>
+                    <button class="bulkStatusButton bulkUnlocked">Unlocked</button>
+                    <input type="checkbox" class="bulkCheckbox">
+                    <!-- <span class="bulkArrow">&gt;</span> -->
+                </div>
+                <div class="bulkItemDetails">
+                    <p class="bulkDetailLine"><i class="fas fa-user bulkIcon"></i> Abcd</p>
+                    <p class="bulkDetailLine"><i class="fas fa-phone bulkIcon"></i> 9900988088</p>
+                    <p class="bulkDetailLine"><i class="fas fa-envelope bulkIcon"></i> abcd1234@gmail.com</p>
+                    <p class="bulkDetailLine bulkIDLine"><i class="fas fa-id-card bulkIcon"></i> 1757758089213</p>
+                    <p class="bulkDetailLine bulkIDLine"><i class="fas fa-id-card bulkIcon"></i> 357309910478027</p>
+                </div>
+            </div>
+
+            
+        </div>
+        
+    </div>
+</div>
+
+
+
+<!-- ============================================================================= -->
+
+
+
+<div id="sendPopup" class="send-modal-overlay">
+    <div class="send-modal-content">
+        <div class="send-header">
+            <button class="send-back-button" onclick="togglesendPopup()">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <h2 class="send-title-text">Send Advertisement</h2>
+        </div>
+
+        <p class="send-subtitle">Send Advertisement to all your customers</p>
+
+        <form class="send-advertisement-form">
+            <div class="send-form-group">
+                <label for="sendTitle" class="send-label">Title</label>
+                <input type="text" id="sendTitle" class="send-input" placeholder="Enter Title">
+            </div>
+
+            <div class="send-upload-group">
+                <label class="send-label">Upload Photo</label>
+                <p class="send-file-size-info">File size must be less than 5 MB</p>
+                <div class="send-upload-box">
+                    <label for="sendPhotoUpload" class="send-upload-label">
+                        <i class="fas fa-upload send-upload-icon"></i>
+                    </label>
+                    <input type="file" id="sendPhotoUpload" class="send-hidden-input" accept="image/*">
+                </div>
+            </div>
+
+            <button type="submit" class="send-submit-button">Submit</button>
+        </form>
+    </div>
+</div>
+<script>
+    function togglesendPopup() {
+    const popup = document.getElementById('sendPopup');
+    // If the display is 'none' (hidden), set it to 'flex' (visible)
+    if (popup.style.display === 'flex') {
+        popup.style.display = 'none';
+    } else {
+        // Otherwise, set it to 'flex' to show the centered overlay
+        popup.style.display = 'flex';
+    }
+}
+
+// Optionally, you can ensure it starts hidden on page load
+document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('sendPopup').style.display = 'none';
+});
+
+// A simple example for the back button and the overlay click
+// The back button already calls togglesendPopup() in the HTML.
+// To close when clicking the *overlay* (outside the content):
+const overlay = document.getElementById('sendPopup');
+overlay.addEventListener('click', function(event) {
+    // Check if the click was exactly on the overlay itself, not the content inside
+    if (event.target === overlay) {
+        togglesendPopup();
+    }
+});
+</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+
+<!-- =============================================================================================== -->
+
+
+
+<div id="complaintFeedbackPopup" class="complaintModal">
+    <div class="complaintModalContent">
+        <div class="complaintHeader">
+            <button class="complaintBackButton" onclick="toggleComplaintpoppup()">
+                &lt; 
+                </button>
+            <h2 class="complaintTitle">Distributor Feedback</h2>
+        </div>
+
+        <div class="complaintFeedbackArea">
+            <p class="complaintInputLabel">Enter feedback</p>
+            <textarea class="complaintFeedbackInput" placeholder="Enter Your Feedback"></textarea>
+            <button class="complaintSubmitButton">Submit</button>
+        </div>
+    </div>
+</div>
+
+
+
+<script>
+    function toggleComplaintpoppup() {
+        const popup = document.getElementById('complaintFeedbackPopup');
+        // Toggle the 'display: block/none' or a class to handle visibility
+        // For this example, we'll toggle a class named 'complaintIsVisible'
+        popup.classList.toggle('complaintIsVisible');
+    }
+</script>
+ <!-- ======================================================================================= -->
+<script>
+    // -------------------------------------------
+    // ------------ JAVASCRIPT FUNCTION ------------
+    // -------------------------------------------
+
+    function togglebulkPopup() {
+        const modal = document.getElementById('bulkModal');
+        
+        // Modal को 'flex' और 'none' के बीच टॉगल करता है। 
+        // 'flex' Centering के लिए आवश्यक है।
+        if (modal.style.display === "flex") {
+            modal.style.display = "none"; // बंद करें
+        } else {
+            modal.style.display = "flex"; // खोलें
+        }
+    }
+</script>
+<!-- <script>
+
+
+    function togglebulkPopup() {
+    const modal = document.getElementById('bulkModal');
+    // 'modal' की वर्तमान डिस्प्ले स्थिति की जाँच करें
+    if (modal.style.display === "block") {
+        modal.style.display = "none"; // बंद करें
+    } else {
+        modal.style.display = "block"; // खोलें
+    }
+}
+</script> -->
+<!-- ======================================================================================== -->
+
+
+
+<div id="businessAnalyticsPopup" class="business-modal-overlay" style="display: none;">
+    <div class="business-modal-content">
+        <button class="business-close-btn" onclick="togglebusiPopup5()">
+            <i class="fas fa-arrow-left"></i> 
+        </button>
+
+        <div class="business-header">
+            <h2 class="business-title">Business Analytics</h2>
+            <button class="business-ask-mia-btn" onclick="alert('Ask MIA functionality goes here!')">
+                <i class="fas fa-circle-notch"></i> Ask MIA
+            </button>
+        </div>
+
+        <div class="business-metrics-grid">
+            <div class="business-metric-card">
+                <div class="business-icon-wrapper business-total-loan-bg">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <p class="business-card-label">Total Loan</p>
+            </div>
+            <div class="business-metric-card">
+                <div class="business-icon-wrapper business-total-recovery-bg">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <p class="business-card-label">Total Recovery</p>
+            </div>
+            <div class="business-metric-card">
+                <div class="business-icon-wrapper business-pending-bg">
+                    <i class="far fa-clock"></i>
+                </div>
+                <p class="business-card-label">Pending</p>
+            </div>
+            <div class="business-metric-card">
+                <div class="business-icon-wrapper business-risky-bg">
+                    <i class="fas fa-tachometer-alt"></i>
+                </div>
+                <p class="business-card-label">Risky Customer</p>
+            </div>
+        </div>
+
+        <div class="business-main-amounts">
+            <div class="business-amount-item">
+                <p class="business-amount-label">Total Loan Amount</p>
+                <p class="business-amount-value">₹0</p>
+            </div>
+            <div class="business-amount-item">
+                <p class="business-amount-label">Total Recovery Amount</p>
+                <p class="business-amount-value">₹0</p>
+            </div>
+        </div>
+
+        <div class="business-date-range">
+            <button class="business-date-input">2025-09-30</button>
+            <span class="business-date-to">To</span>
+            <button class="business-date-input">2025-09-30</button>
+        </div>
+
+        <div class="business-todays-metrics">
+            <p class="business-todays-item">Today's Loan - ₹0</p>
+            <p class="business-todays-item">Today's Recovery - ₹0</p>
+        </div>
+
+        <button class="business-return-btn" onclick="togglebusiPopup5()">
+            <i class="fas fa-home"></i> Return to Dashboard
+        </button>
+    </div>
+</div>
+        <!-- ========================================================================== -->
+
+    <div id="invoiceListPopup" class="invoice-modal-overlay">
+    <div class="invoice-modal-content">
+
+        <button class="invoice-close-btn" onclick="toggleinvoicePopup5()">
+            <i class="fas fa-times"></i>
+        </button>
+
+        <div class="invoice-header-bar">
+            <button class="invoice-header-back-btn" onclick="toggleinvoicePopup5()">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <h2 class="invoice-header-title">Invoice List</h2>
+            </div>
+
+        <div class="invoice-list-container">
+
+            <div class="invoice-list-item">
+                <div class="invoice-item-left">
+                    <p class="invoice-item-detail">Date: <span class="invoice-item-value">2025-04-23</span></p>
+                    <p class="invoice-item-detail">Name: <span class="invoice-item-value">hzhzh</span></p>
+                    <p class="invoice-item-detail">Mobile: <span class="invoice-item-value">9009472768</span></p>
+                </div>
+                <div class="invoice-item-right">
+                    <p class="invoice-item-amount">Amount: <span class="invoice-amount-value">300.00</span></p>
+                </div>
+            </div>
+
+            <div class="invoice-list-item">
+                <div class="invoice-item-left">
+                    <p class="invoice-item-detail">Date: <span class="invoice-item-value">2025-04-09</span></p>
+                    <p class="invoice-item-detail">Name: <span class="invoice-item-value">xddf</span></p>
+                    <p class="invoice-item-detail">Mobile: <span class="invoice-item-value">4895778999</span></p>
+                </div>
+                <div class="invoice-item-right">
+                    <p class="invoice-item-amount">Amount: <span class="invoice-amount-value">44.00</span></p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+        <!-- =================================================================================== -->
+<div id="mpinUpdatePopup" class="mpin-popup-overlay">
+    <div class="mpin-popup-content">
+        <div class="mpin-popup-header">
+            <i class="mpin-lock-icon fas fa-user-lock"></i> 
+        </div>
+        <h2 class="mpin-popup-title">Update MPin</h2>
+        <form class="mpin-update-form">
+            
+            <div class="mpin-input-group">
+                <input type="password" id="mpinOld" class="mpin-input-field" placeholder="Old MPIN" required>
+                <span class="mpin-toggle-password" onclick="mpinToggleVisibility('mpinOld')">
+                    <i class="fas fa-eye"></i> 
+                </span>
+            </div>
+            
+            <div class="mpin-input-group">
+                <input type="password" id="mpinNew" class="mpin-input-field" placeholder="Change MPIN" required>
+                <span class="mpin-toggle-password" onclick="mpinToggleVisibility('mpinNew')">
+                    <i class="fas fa-eye"></i>
+                </span>
+            </div>
+            
+            <div class="mpin-input-group">
+                <input type="password" id="mpinConfirm" class="mpin-input-field" placeholder="Confirm MPIN" required>
+                <span class="mpin-toggle-password" onclick="mpinToggleVisibility('mpinConfirm')">
+                    <i class="fas fa-eye"></i>
+                </span>
+            </div>
+            
+            <button type="submit" class="mpin-submit-btn">Submit</button>
+            
+        </form>
+    </div>
+</div>
+
+
+
+        <!--======================================================================================  -->
+
+        <div id="skg-qr-modal" class="skg-modal-overlay">
+    <div class="skg-modal-content">
+        <div class="skg-modal-header">
+            <span class="skg-close-btn" onclick="electrotogglepop()">&times;</span>
+            <p class="skg-header-text">QR Code For Running Phone</p>
+        </div>
+
+        <div class="skg-qr-container">
+            <p class="skg-scan-instruction">Scan this code in **Google Chrome**<br>In Customer's Phone</p>
+            
+            <div class="skg-qr-box">
+                <p class="skg-qr-instruction-top">Scan this QR code in Google Chrome to<br>download app in Customer's Device</p>
+                <div class="skg-qr-code-placeholder">
+                                    </div>
+                <div class="skg-google-style-search">
+                    <span class="skg-search-icon">🔍</span> 
+                    <p class="skg-search-text">Search Google or type a URL</p>
+                    <span class="skg-mic-icon">🎤</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="skg-share-button-wrapper">
+            <button class="skg-share-button" onclick="/* Add your share function here */">
+                Click here to Share via link
+            </button>
+        </div>
+    </div>
+</div>
+<!-- ========================================= 1 first popup================================================= -->
+   <div class="freedom-popup-overlay">
+    <div class="freedom-popup">
+        <div class="add-customer-form">
+           <div class="form-header">
+    <h3 id="close-popup-btn">&larr; Add Freedom Customer New</h3>
+</div>
+            <div class="form-body">
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="device-type">Select Device Type</label>
+                        <input type="text" id="device-type" placeholder="New Device" class="form-input">
+                    </div>
+                    <div class="input-group">
+                        <label for="customer-name">Name</label>
+                        <input type="text" id="customer-name" placeholder="Enter Your Name" class="form-input">
+                    </div>
+                </div>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="mobile-number">Mobile Number</label>
+                        <input type="text" id="mobile-number" placeholder="Enter Mobile Number" class="form-input">
+                    </div>
+                    <div class="input-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="Please Enter Email" class="form-input">
+                    </div>
+                </div>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="guarantor-name">Guarantor Name</label>
+                        <input type="text" id="guarantor-name" placeholder="Enter Your Guarantor Name" class="form-input">
+                    </div>
+                    <div class="input-group">
+                        <label for="guarantor-mobile">Guarantor Mobile</label>
+                        <input type="text" id="guarantor-mobile" placeholder="Enter Guarantor Mobile Number" class="form-input">
+                    </div>
+                </div>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="first-imei">First Imei Number</label>
+                        <div class="input-with-scan">
+                            <input type="text" id="first-imei" placeholder="Please Enter Imei" class="form-input">
+                            <button class="scan-btn">Scan <i class="info-icon">ⓘ</i></button>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="second-imei">Second Imei Number</label>
+                        <div class="input-with-scan">
+                            <input type="text" id="second-imei" placeholder="Please Enter Imei" class="form-input">
+                            <button class="scan-btn">Scan <i class="info-icon">ⓘ</i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="address">Address</label>
+                        <input type="text" id="address" placeholder="Please Enter Address" class="form-input">
+                    </div>
+                    <div class="input-group">
+                        </div>
+                </div>
+                <div class="terms-and-conditions">
+                    <input type="checkbox" id="terms-check">
+                    <label for="terms-check">I agree to the terms & condition</label>
+                </div>
+                <button class="submit-btn" onclick="toggleSubmitPopup()">Submit</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ============================================================================================================== -->
+
+
+
+
+
+    <!-- EMI Submission Pop-up Overlay -->
+    <div class="submit-popup-overlay" id="emiPopup" onclick="handleOutsideClick(event)">
+        <div class="submit-popup-content">
+            
+            <!-- Header -->
+            <div class="submit-popup-header">
+                <div class="submit-back-btn" onclick="toggleSubmitPopup()">
+                    <span> &#8592; </span>
+                </div>
+                <span class="submit-popup-title">Add EMI Details</span>
+            </div>
+
+            <!-- Customer Info (Photo and QR) -->
+            <div class="submit-customer-info">
+                <div class="submit-customer-photo-group">
+                    <label class="submit-label">Customer Photo</label>
+                    <div class="submit-photo-circle">
+                        <!-- Font Awesome User Icon -->
+                        <div class="submit-camera-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="submit-qr-code">
+                    <!-- Font Awesome QR Code Icon -->
+                    <i class="fas fa-qrcode"></i>
+                </div>
+            </div>
+
+            <!-- Main Form -->
+            <form class="submit-emi-form" onsubmit="handleSubmit(event)">
+                
+                <!-- Row 1: Product Price & Down Payment -->
+                <div class="submit-input-row">
+                    <div class="submit-input-group">
+                        <label class="submit-label" for="productPrice">Product Price</label>
+                        <input type="number" id="productPrice" class="submit-input-field" placeholder="Please Enter Product Price">
+                    </div>
+                    <div class="submit-input-group">
+                        <label class="submit-label" for="downPayment">Down Payment</label>
+                        <input type="number" id="downPayment" class="submit-input-field" placeholder="Please Enter Down Payment">
+                    </div>
+                </div>
+
+                <!-- Row 2: Balance Amount & Number of Months -->
+                <div class="submit-input-row">
+                    <div class="submit-input-group">
+                        <label class="submit-label" for="balanceAmount">Balance Amount</label>
+                        <input type="number" id="balanceAmount" class="submit-input-field" placeholder="Please Enter Balance Amount">
+                    </div>
+                    <div class="submit-input-group">
+                        <label class="submit-label" for="numberOfMonths">Number of Months</label>
+                        <input type="number" id="numberOfMonths" class="submit-input-field" placeholder="Please Enter Number of Months">
+                    </div>
+                </div>
+
+                <!-- Row 3: Interest Rate (Full Width) -->
+                <div class="submit-input-row">
+                    <div class="submit-input-group full-width-input">
+                        <label class="submit-label" for="interestRate">Interest Rate</label>
+                        <input type="number" id="interestRate" class="submit-input-field" placeholder="Please Enter Interest Rate">
+                    </div>
+                </div>
+
+                <!-- Row 4: Total EMI Amount & Monthly EMI Amount -->
+                <div class="submit-input-row">
+                    <div class="submit-input-group">
+                        <label class="submit-label" for="totalEmiAmount">Total EMI Amount</label>
+                        <input type="number" id="totalEmiAmount" class="submit-input-field" placeholder="Please Enter Total EMI Amount">
+                    </div>
+                    <div class="submit-input-group">
+                        <label class="submit-label" for="monthlyEmiAmount">Monthly EMI Amount</label>
+                        <input type="number" id="monthlyEmiAmount" class="submit-input-field" placeholder="Please Enter Monthly EMI Amount">
+                    </div>
+                </div>
+
+                <!-- Row 5: First Due Date (Full Width) -->
+                <div class="submit-input-row">
+                    <div class="submit-input-group full-width-input">
+                        <label class="submit-label" for="firstDueDate">Pick First Due Date</label>
+                        <input type="date" id="firstDueDate" class="submit-input-field">
+                    </div>
+                </div>
+                
+                <!-- Row 6: Customer Sign Upload (Full Width) -->
+                <div class="submit-input-row">
+                    <div class="submit-input-group full-width-input">
+                        <label class="submit-label" for="customerSign">Customer Sign</label>
+                        <!-- Upload box is now clickable -->
+                        <div class="submit-sign-upload-box" onclick="document.getElementById('customerSign').click()">
+                            <input type="file" id="customerSign" accept="image/*" style="display: none;">
+                            <!-- Material Icon for Upload -->
+                            <span class="material-icons submit-upload-icon">cloud_upload</span>
+                            <span class="submit-upload-text">Tap to upload signature image</span>
+                        </div>
+                    </div>
+                </div>
+
+    <!-- <button type="submit" class="upload-submit-final-btn" onclick="toggleUploadPop()">Submit EMI Details</button> -->
+        <button type="submit" class="upload-submit-final-btn" onclick="toggleUploadPop()">Submit EMI Details</button>
+
+            </form>
+        </div> 
+    </div>
+
+
+
+    <!-- ================================================================================================= -->
+    <script>
+        // Function to toggle the popup visibility
+        function toggleSubmitPopup() {
+            const popup = document.getElementById('emiPopup');
+            popup.classList.toggle('active');
+            // Prevent scrolling on the body when the popup is active
+            document.body.style.overflow = popup.classList.contains('active') ? 'hidden' : 'auto';
+        }
+
+        // Function to close the popup when clicking outside the content area
+        function handleOutsideClick(event) {
+            const popup = document.getElementById('emiPopup');
+            const content = popup.querySelector('.submit-popup-content');
+            
+            // Check if the click occurred on the overlay itself, not inside the content
+            if (event.target === popup) {
+                toggleSubmitPopup();
+            }
+        }
+
+        // Placeholder function for form submission
+        function handleSubmit(event) {
+            event.preventDefault(); // Prevent default form submission
+            // In a real application, you would gather and process the form data here.
+            
+            // Show a custom message instead of alert()
+            const form = event.target;
+            const submitBtn = form.querySelector('.submit-final-btn');
+            
+            submitBtn.textContent = 'Submitted!';
+            submitBtn.style.backgroundColor = '#4CAF50'; // Green color for success
+            
+            setTimeout(() => {
+                toggleSubmitPopup();
+                submitBtn.textContent = 'Submit EMI Details';
+                submitBtn.style.backgroundColor = '#0d47a1'; // Reset color
+            }, 1500);
+        }
+
+        // Attach the click event to the main user photo area for potential image capture/upload
+        document.querySelector('.submit-photo-circle').addEventListener('click', () => {
+             // Placeholder for camera/photo capture functionality
+             console.log('Customer Photo Capture Initiated');
+        });
+
+    </script>
+
+
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Load Google Material Icons for the camera and upload icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+
+
+    <!-- ======================================================================================== -->
+
+
+
+
+
+
+ 
+
+
+    <div id="uploadPopup" class="upload-overlay upload-hidden">
+        <div class="upload-modal">
+            <div class="upload-header">
+                <h2>Upload Document</h2>
+                <button class="upload-close-btn" onclick="toggleUploadPop()">×</button>
+            </div>
+            <div class="upload-content">
+
+                <div class="upload-document-section">
+                    <div class="upload-document-card upload-aadhaar-card">
+                        <div class="upload-card-header">
+                            <span class="upload-title">Government of India</span>
+                            <div class="upload-uploaded-preview" id="previewAadhaar1"></div> 
+                        </div>
+                        <div class="upload-card-body">
+                            <p class="upload-placeholder-text">Front Side</p>
+                            <p class="upload-placeholder-number">XXXX XXXX XXXX</p>
+                        </div>
+                    </div>
+                    <input type="file" id="uploadAadhaar1" class="upload-file-input upload-hidden-file" accept="image/*, application/pdf" onchange="displayFileName('uploadAadhaar1', 'fileNameAadhaar1')">
+                    <label for="uploadAadhaar1" class="upload-select-btn upload-aadhaar-label">
+                        <span id="fileNameAadhaar1">Select Aadhaar Image (Front)</span>
+                    </label>
+                </div>
+
+                <div class="upload-document-section">
+                    <div class="upload-document-card upload-aadhaar-card">
+                        <div class="upload-card-header">
+                            <span class="upload-title">Government of India</span>
+                            <div class="upload-uploaded-preview" id="previewAadhaar2"></div> 
+                        </div>
+                        <div class="upload-card-body">
+                            <p class="upload-placeholder-text">Back Side</p>
+                            <p class="upload-placeholder-number">XXXX XXXX XXXX</p>
+                        </div>
+                    </div>
+                    <input type="file" id="uploadAadhaar2" class="upload-file-input upload-hidden-file" accept="image/*, application/pdf" onchange="displayFileName('uploadAadhaar2', 'fileNameAadhaar2')">
+                    <label for="uploadAadhaar2" class="upload-select-btn upload-aadhaar-label">
+                         <span id="fileNameAadhaar2">Select Aadhaar Image (Back)</span>
+                    </label>
+                </div>
+
+                <div class="upload-document-section">
+                    <div class="upload-document-card upload-pan-card">
+                        <div class="upload-pan-header">
+                            <p class="upload-income-tax-eng">INCOME TAX DEPARTMENT</p>
+                            <div class="upload-pan-photo-preview" id="previewPAN"></div> 
+                        </div>
+                        <div class="upload-pan-details">
+                            <p>Permanent Account Number</p>
+                        </div>
+                        <div class="upload-pan-footer">
+                            <p>Demo Sample Signature</p>
+                            <p class="upload-govt-eng">GOVT. OF INDIA</p>
+                        </div>
+                    </div>
+                     <input type="file" id="uploadPAN" class="upload-file-input upload-hidden-file" accept="image/*, application/pdf" onchange="displayFileName('uploadPAN', 'fileNamePAN')">
+                    <label for="uploadPAN" class="upload-select-btn upload-pan-label">
+                        <span id="fileNamePAN">Select PAN Image</span>
+                    </label>
+                </div>
+
+            </div>
+             <div class="upload-footer">
+                <button class="upload-action-btn upload-update-later-btn" onclick="toggleUploadPop()">Update Later</button>
+            </div>
+        </div>
+    </div>
+
+
+<script>
+function toggleUploadPop() {
+    const popup = document.getElementById('uploadPopup');
+    
+    if (popup) {
+        // Toggles the 'upload-hidden' class to show/hide the popup
+        popup.classList.toggle('upload-hidden');
+        
+        // Optional: Lock background scroll when the modal is open
+        document.body.style.overflow = popup.classList.contains('upload-hidden') ? '' : 'hidden';
+    } else {
+        console.error("Popup element with ID 'uploadPopup' not found. Check your HTML.");
+    }
+}
+
+/**
+ * Updates the label text to show the selected file name.
+ * @param {string} inputId - ID of the file input element.
+ * @param {string} labelId - ID of the span inside the label to update.
+ */
+function displayFileName(inputId, labelId) {
+    const input = document.getElementById(inputId);
+    const labelSpan = document.getElementById(labelId);
+    
+    if (input.files.length > 0) {
+        // Get the file name
+        let fileName = input.files[0].name;
+        
+        // Truncate the name if it's too long
+        if (fileName.length > 25) {
+            fileName = fileName.substring(0, 22) + '...';
+        }
+        
+        labelSpan.textContent = `File Selected: ${fileName}`;
+    } else {
+        // Reset to original text if no file is selected (e.g., if user cancels the dialog)
+        // Note: You would need to store the original text if you wanted to restore it perfectly
+        if (inputId === 'uploadAadhaar1') labelSpan.textContent = 'Select Aadhaar Image (Front)';
+        if (inputId === 'uploadAadhaar2') labelSpan.textContent = 'Select Aadhaar Image (Back)';
+        if (inputId === 'uploadPAN') labelSpan.textContent = 'Select PAN Image';
+    }
+}
+
+
+
+function toggleUploadPop() {
+    const popup = document.getElementById('uploadPopup');
+    
+    if (popup) {
+        popup.classList.toggle('upload-hidden');
+        
+        // REMOVE THIS LINE:
+        // document.body.style.overflow = popup.classList.contains('upload-hidden') ? '' : 'hidden';
+    } else {
+        console.error("Popup element with ID 'uploadPopup' not found. Check your HTML.");
+    }
+}
+  </script> 
+<!-- ------------------------------------------------------------------2 second ------------------------------------------------------ -->
+<div class="freedom1-popup-overlay">
+  <div class="freedom1-popup-card">
+    <div class="freedom1-card-header">
+      <span class="freedom1-back-arrow">&#8592;</span>
+      <h3 class="freedom1-header-text">Freedom QR Code For Old Phone</h3>
+    </div>
+    <div class="freedom1-card-body">
+      <p class="freedom1-body-text-scan">Scan this code in Google Chrome</p>
+      <p class="freedom1-body-text-customer">In Customer's Phone</p>
+      <div class="freedom1-qr-code-wrapper">
+        <div class="freedom1-qr-code-border">
+          <div class="freedom1-qr-code-placeholder"></div>
+        </div>
+      </div>
+    </div>
+    <div class="freedom1-card-footer">
+      <button class="freedom1-share-button">
+        Click here to Share via link
+      </button>
+    </div>
+  </div>
+</div>
+ <!-- ============================================================================================================================== -->
+
+
+
+
+<div class="popup-2-overlay" id="popup-overlay">
+    <div class="popup-2-content">
+        <div class="header">
+            <span class="back-button"><i class="fas fa-arrow-left"></i></span>
+            <span class="title">Freedom Customer New List</span>
+            <span class="search-icon"><i class="fas fa-search"></i></span>
+        </div>
+        
+        <div class="search-bar">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search Customers">
+        </div>
+        
+        <div class="total-results">
+            Total Results : 1
+        </div>
+            <div class="filter-icon"><i class="fas fa-filter"></i></div>
+
+        <div class="filters">
+            <div class="filter-button active">Customer Type</div>
+            <div class="filter-button active">Device Type</div>
+           
+        </div>
+
+        <div class="customer-card">
+            <div class="card-header-actions">
+                <button class="action-button yellow">Edit Customer</button>
+                <button class="action-button yellow">Edit Emi Details</button>
+                <button class="action-button yellow">Edit Documents</button>
+                <div class="qr-whatsapp">
+                    <i class="fas fa-qrcode" style="color: whitesmoke;"></i>
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+            </div>
+            
+            <div class="card-details">
+                <div class="detail-row status-row">
+                    <div class="date-time">2025-09-13 15:38:09</div>
+                    <div class="status-buttons">
+                        <button class="status-button inactive">Inactive</button>
+                        <button class="status-button active">Open</button>
+                    </div>
+                </div>
+                <div class="status-text">New</div>
+                <div class="detail-row">
+                    <i class="fas fa-user"></i>
+                    <span>Abcd</span>
+                </div>
+                <div class="detail-row">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>9900988088</span>
+                </div>
+                <div class="detail-row">
+                    <i class="fas fa-envelope"></i>
+                    <span>abcd1234@gmail.com</span>
+                </div>
+                <div class="detail-row">
+                    <i class="fas fa-id-card"></i>
+                    <span>1757758089213</span>
+                </div>
+                <div class="detail-row">
+                    <i class="fas fa-id-card"></i>
+                    <span>1757758089213</span>
+                </div>
+            </div>
+
+            <div class="card-actions">
+                <button class="action-button blue"><i class="fas fa-download"></i></button>
+                <button class="action-button red lock"><i class="fas fa-lock"></i></button>
+                <button class="action-button red"><i class="fas fa-lock"></i> Lock</button>
+                <button class="action-button green"><i class="fas fa-unlock"></i> Unlock</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ------------------------------------------------------------------------------------------------------------------------------ -->
+
+                   <div id="popupModal" class="modal">
+  <div class="modal-content">
+    <span class="close-button">&times;</span>
+    <div class="form-container">
+      <h2>Add Iphone Customer</h2>
+      <form id="customerForm">
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="deviceType">Select Device Type</label>
+            <input type="text" id="deviceType" name="deviceType" placeholder="New Device">
+          </div>
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter Your Name">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="mobile">Mobile Number</label>
+            <input type="text" id="mobile" name="mobile" placeholder="Enter Mobile Number">
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="Please Enter Email">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="guarantorName">Guarantor Name</label>
+            <input type="text" id="guarantorName" name="guarantorName" placeholder="Enter Your Guarantor Name">
+          </div>
+          <div class="form-group">
+            <label for="guarantorMobile">Guarantor Mobile</label>
+            <input type="text" id="guarantorMobile" name="guarantorMobile" placeholder="Enter Guarantor Mobile Number">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group imei-group">
+            <label for="imei1">First Imei Number</label>
+            <div class="imei-box">
+              <input type="text" id="imei1" name="imei1" placeholder="Please Enter Imei">
+              <button type="button" class="scan-btn">Scan <span>ℹ</span></button>
+            </div>
+          </div>
+          <div class="form-group imei-group">
+            <label for="imei2">Second Imei Number</label>
+            <div class="imei-box">
+              <input type="text" id="imei2" name="imei2" placeholder="Please Enter Imei">
+              <button type="button" class="scan-btn">Scan <span>ℹ</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+            
+           <div class="form-group imei-group">
+            <label for="imei2">Serial Number</label>
+            <div class="imei-box">
+              <input type="text" id="imei2" name="imei2" placeholder="Please Enter Imei">
+              <button type="button" class="scan-btn">Scan <span>ℹ</span></button>
+            </div>
+          </div>
+          <div class="form-group full-width">
+            <label for="address">Address</label>
+            <input type="text" id="address" name="address" placeholder="Please Enter Address">
+          </div>
+
+
+
+        </div>
+<div class="form-footer">
+  <div class="terms">
+    <input type="checkbox" id="terms">
+    <label for="terms">I agree to the terms & condition</label>
+  </div>
+  <div class="form-actions">
+    <button type="submit" class="submit-button">Submit</button>
+  </div>
+</div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+<!-- ------------------------------------------------------------------------------------------------------------------------- -->
+
+
+<div id="popup-container5" class="popup-container5">
+    <div class="popup-content5">
+        <span class="close-btn5" onclick="togglePopup5()">&times;</span>
+        <div class="header5">
+            <h2 class="title5">Freedom Customer New List</h2>
+            <div class="search-bar5">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search Customers">
+                <button class="search-btn5"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="total-results5">Total Results : 1</div>
+            <div class="filter-buttons5">
+                <button class="filter-btn5 active">Customer Type</button>
+                <button class="filter-btn5">Device Type</button>
+                <i class="fas fa-filter filter-icon5"></i>
+            </div>
+        </div>
+        <div class="customer-card5">
+            <div class="card-header5">
+                <div class="header-buttons5">
+                    <button class="edit-btn5">Edit Customer</button>
+                    <button class="edit-btn5">Edit Emi Details</button>
+                    <button class="edit-btn5">Edit Documents</button>
+                </div>
+                <div class="qr-whatsapp5">
+                    <i class="fas fa-qrcode"></i>
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+            </div>
+            <div class="card-details5">
+                <div class="row5">
+                    <span>2025-09-13 15:38:09</span>
+                    <div class="status-buttons5">
+                        <span class="status-new5">New</span>
+                        <button class="status-inactive5">Inactive</button>
+                        <button class="status-open5">Open</button>
+                        <i class="fas fa-ellipsis-v more-icon5"></i>
+                    </div>
+                </div>
+                <div class="row5">
+                    <i class="fas fa-user-circle"></i>
+                    <p>Abcd</p>
+                </div>
+                <div class="row5">
+                    <i class="fas fa-phone"></i>
+                    <p>9900988088</p>
+                </div>
+                <div class="row5">
+                    <i class="fas fa-envelope"></i>
+                    <p>abcd1234@gmail.com</p>
+                </div>
+                <div class="row5">
+                    <i class="fas fa-id-card"></i>
+                    <p>1757758089213</p>
+                </div>
+                <div class="row5">
+                    <i class="fas fa-id-card"></i>
+                    <p>1757758089213</p>
+                </div>
+            </div>
+           <div class="card-actions">
+                <button class="action-button blue"><i class="fas fa-download"></i></button>
+                <button class="action-button red lock"><i class="fas fa-lock"></i></button>
+                <button class="action-button red"><i class="fas fa-lock"></i> Lock</button>
+                <button class="action-button green"><i class="fas fa-unlock"></i> Unlock</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ------------------------------------------------------------666---------------------------------------------------------------- -->
+
+
+
+<div id="popup-container6" class="popup-container5">
+    <div class="popup-content5">
+        <span class="close-btn5" onclick="togglePopup6()">&times;</span>
+        <div class="header5">
+            <h2 class="title5">Freedom Customer New List</h2>
+            <div class="search-bar5">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search Customers">
+                <button class="search-btn5"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="total-results5">Total Results : 1</div>
+            <div class="filter-buttons5">
+                <button class="filter-btn5 active">Customer Type</button>
+                <button class="filter-btn5">Device Type</button>
+                <i class="fas fa-filter filter-icon5"></i>
+            </div>
+        </div>
+        <div class="customer-card5">
+            <div class="card-header5">
+                <div class="header-buttons5">
+                    <button class="edit-btn5">Edit Customer</button>
+                    <button class="edit-btn5">Edit Emi Details</button>
+                    <button class="edit-btn5">Edit Documents</button>
+                </div>
+                <div class="qr-whatsapp5">
+                    <i class="fas fa-qrcode"></i>
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+            </div>
+            <div class="card-details5">
+                <div class="row5">
+                    <span>2025-09-13 15:38:09</span>
+                    <div class="status-buttons5">
+                        <span class="status-new5">New</span>
+                        <button class="status-inactive5">Inactive</button>
+                        <button class="status-open5">Open</button>
+                        <i class="fas fa-ellipsis-v more-icon5"></i>
+                    </div>
+                </div>
+                <div class="row5">
+                    <i class="fas fa-user-circle"></i>
+                    <p>Abcd</p>
+                </div>
+                <div class="row5">
+                    <i class="fas fa-phone"></i>
+                    <p>9900988088</p>
+                </div>
+                <div class="row5">
+                    <i class="fas fa-envelope"></i>
+                    <p>abcd1234@gmail.com</p>
+                </div>
+                <div class="row5">
+                    <i class="fas fa-id-card"></i>
+                    <p>1757758089213</p>
+                </div>
+                <div class="row5">
+                    <i class="fas fa-id-card"></i>
+                    <p>1757758089213</p>
+                </div>
+            </div>
+          
+        </div>
+    </div>
+</div>
+<!-- ================================================================================================================================ -->
+ <div id="advanceCustomerModal" class="advance-modal advance-hidden">
+    <div class="advance-modal-content">
+        <div class="advance-modal-header">
+            <h2 class="advance-modal-title">Add Freedom Customer New</h2>
+            <span class="advance-modal-close" onclick="togglePopAdvanceCustomer()">&times;</span>
+        </div>
+        
+        <form class="advance-modal-form">
+            <div class="advance-form-row">
+                <div class="advance-form-group">
+                    <label for="advanceDeviceType" class="advance-label">Select Device Type</label>
+                    <input type="text" id="advanceDeviceType" class="advance-input advance-input-full" placeholder="New Device">
+                </div>
+                
+                <div class="advance-form-group">
+                    <label for="advanceName" class="advance-label">Name</label>
+                    <input type="text" id="advanceName" class="advance-input" placeholder="Enter Your Name">
+                </div>
+            </div>
+
+            <div class="advance-form-row">
+                <div class="advance-form-group">
+                    <label for="advanceMobile" class="advance-label">Mobile Number</label>
+                    <input type="tel" id="advanceMobile" class="advance-input" placeholder="Enter Mobile Number">
+                </div>
+                
+                <div class="advance-form-group">
+                    <label for="advanceEmail" class="advance-label">Email</label>
+                    <input type="email" id="advanceEmail" class="advance-input" placeholder="Please Enter Email">
+                </div>
+            </div>
+            
+            <div class="advance-form-row">
+                <div class="advance-form-group">
+                    <label for="advanceGuarantorName" class="advance-label">Guarantor Name</label>
+                    <input type="text" id="advanceGuarantorName" class="advance-input" placeholder="Enter Your Guarantor Name">
+                </div>
+                
+                <div class="advance-form-group">
+                    <label for="advanceGuarantorMobile" class="advance-label">Guarantor Mobile</label>
+                    <input type="tel" id="advanceGuarantorMobile" class="advance-input" placeholder="Enter Guarantor Mobile Number">
+                </div>
+            </div>
+
+            <div class="advance-form-row advance-imei-row">
+                <div class="advance-form-group advance-imei-group">
+                    <label for="advanceFirstImei" class="advance-label">First Imei Number</label>
+                    <div class="advance-input-with-button">
+                        <input type="text" id="advanceFirstImei" class="advance-input advance-imei-input" placeholder="Please Enter Imei">
+                        <button type="button" class="advance-scan-button">Scan</button>
+                    </div>
+                </div>
+
+                <div class="advance-form-group advance-imei-group">
+                    <label for="advanceSecondImeiRight" class="advance-label">Second Imei Number</label>
+                    <div class="advance-input-with-button">
+                        <input type="text" id="advanceSecondImeiRight" class="advance-input advance-imei-input" placeholder="Please Enter Imei">
+                        <button type="button" class="advance-scan-button">Scan</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="advance-form-row">
+                <div class="advance-form-group">
+                    <label for="advanceSecondImeiLeft" class="advance-label">Second Imei Number</label>
+                    <div class="advance-input-with-button">
+                        <input type="text" id="advanceSecondImeiLeft" class="advance-input advance-imei-input" placeholder="Please Enter Imei">
+                        <button type="button" class="advance-scan-button">Scan</button>
+                    </div>
+                </div>
+                
+                <div class="advance-form-group">
+                    <label for="advanceAddress" class="advance-label">Address</label>
+                    <input type="text" id="advanceAddress" class="advance-input" placeholder="Please Enter Address">
+                </div>
+            </div>
+
+            <div class="advance-footer-action">
+                <div class="advance-terms">
+                    <input type="checkbox" id="advanceTerms" class="advance-checkbox">
+                    <label for="advanceTerms" class="advance-terms-label">I agree to the terms & condition</label>
+                </div>
+                
+                <button type="submit" class="advance-submit-button">Submit</button>
+            </div>
+        </form>
+    </div>
+</div>
+<!-- '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''' -->
+
+
+<!-- ======================================================================================================================================== -->
+    </div>
+    <!-- -=-=-=-=-=-=-=-=-=-=-=-=-=-== -=-=-=-=-=-=-=-=-=-=-=-=-=-==  -=-=-=-=-=-=-=-=-=-=-=-=-=-==  -=-=-=-=-=-=-=-=-=-=-=-=-=-==  -->
+   
+        <!-- -=-=-=-=-=-=-=-=-=-=-=-=-=-== -=-=-=-=-=-=-=-=-=-=-=-=-=-==  -=111-=-=-=-=-=-=-=-=-=-=-=-=-==  -=-=-=-=-=-=-=-=-=-=-=-=-=-==  -->
+   
+        <script>
+            // JavaScript for Pop-up Functionality
+const antiTheftCards = document.querySelectorAll('.anti-theft-card');
+const popupOverlay = document.querySelector('.freedom-popup-overlay');
+const closeBtn = document.querySelector('.freedom-popup-close-btn');
+
+// Correctly select the new back arrow button by its ID
+const backArrowBtn = document.getElementById('close-popup-btn'); 
+
+function openPopup() {
+    popupOverlay.classList.add('is-visible');
+}
+
+function closePopup() {
+    popupOverlay.classList.remove('is-visible');
+}
+
+// Attach event listeners
+antiTheftCards.forEach(card => {
+    card.addEventListener('click', openPopup);
+});
+
+// Check if the close button exists before adding the event listener
+if (closeBtn) {
+    closeBtn.addEventListener('click', closePopup);
+}
+
+// Add event listener to the back arrow button to close the pop-up
+if (backArrowBtn) {
+    backArrowBtn.addEventListener('click', closePopup);
+}
+
+// This part handles clicking outside the pop-up to close it
+popupOverlay.addEventListener('click', (event) => {
+    // Check if the click happened directly on the overlay, not on the pop-up content
+    if (event.target === popupOverlay) {
+        closePopup();
+    }
+});
+        </script>
+
+<!-- --------============================================------------------- 2-------------------------========================= -->
+
+<script>
+
+
+// यह लाइन सुनिश्चित करती है कि पेज लोड होते ही पॉपअप बंद हो
+hideFreedom1Popup();
+
+// --- Code for the first popup (freedom1-popup) ---
+
+const shareApkCard = document.querySelector('.share-apk-card');
+if (shareApkCard) {
+  shareApkCard.addEventListener('click', showFreedom1Popup);
+}
+
+function showFreedom1Popup() {
+  const popupOverlay1 = document.querySelector('.freedom1-popup-overlay');
+  if (popupOverlay1) {
+    popupOverlay1.style.display = 'flex';
+  }
+}
+
+function hideFreedom1Popup() {
+  const popupOverlay1 = document.querySelector('.freedom1-popup-overlay');
+  if (popupOverlay1) {
+    popupOverlay1.style.display = 'none';
+  }
+}
+
+// Event listeners for the first popup
+const backArrow1 = document.querySelector('.freedom1-back-arrow');
+if (backArrow1) {
+  backArrow1.addEventListener('click', hideFreedom1Popup);
+}
+
+// ... बाकी का सारा कोड वैसा ही रहेगा
+
+
+
+
+
+
+// --- Code for the first popup (freedom1-popup) ---
+
+
+
+
+
+
+
+// const shareApkCard = document.querySelector('.share-apk-card');
+// if (shareApkCard) {
+//   shareApkCard.addEventListener('click', showFreedom1Popup);
+// }
+
+// function showFreedom1Popup() {
+//   const popupOverlay1 = document.querySelector('.freedom1-popup-overlay');
+//   if (popupOverlay1) {
+//     popupOverlay1.style.display = 'flex';
+//   }
+// }
+
+// function hideFreedom1Popup() {
+//   const popupOverlay1 = document.querySelector('.freedom1-popup-overlay');
+//   if (popupOverlay1) {
+//     popupOverlay1.style.display = 'none';
+//   }
+// }
+
+
+// const backArrow1 = document.querySelector('.freedom1-back-arrow');
+// if (backArrow1) {
+//   backArrow1.addEventListener('click', hideFreedom1Popup);
+// }
+
+// Added functionality: Close popup on outside click
+const popupOverlay1 = document.querySelector('.freedom1-popup-overlay');
+if (popupOverlay1) {
+  popupOverlay1.addEventListener('click', (event) => {
+    // Check if the click occurred directly on the overlay
+    if (event.target === popupOverlay1) {
+      hideFreedom1Popup();
+    }
+  });
+}
+
+// This needs to be a unique card in your HTML to trigger the first popup
+const shareApkCard1 = document.querySelector('.share-apk-card-1');
+if (shareApkCard1) {
+  shareApkCard1.addEventListener('click', showFreedom1Popup);
+}
+
+// --- Code for the second popup (example: freedom2-popup) ---
+
+function showFreedom2Popup() {
+  const popupOverlay2 = document.querySelector('.freedom2-popup-overlay');
+  if (popupOverlay2) {
+    popupOverlay2.style.display = 'flex';
+  }
+}
+
+function hideFreedom2Popup() {
+  const popupOverlay2 = document.querySelector('.freedom2-popup-overlay');
+  if (popupOverlay2) {
+    popupOverlay2.style.display = 'none';
+  }
+}
+
+// Event listeners for the second popup
+const backArrow2 = document.querySelector('.freedom2-back-arrow');
+if (backArrow2) {
+  backArrow2.addEventListener('click', hideFreedom2Popup);
+}
+
+// Added functionality: Close popup on outside click for the second popup
+const popupOverlay2 = document.querySelector('.freedom2-popup-overlay');
+if (popupOverlay2) {
+  popupOverlay2.addEventListener('click', (event) => {
+    // Check if the click occurred directly on the overlay
+    if (event.target === popupOverlay2) {
+      hideFreedom2Popup();
+    }
+  });
+}
+
+// This needs to be a unique card in your HTML to trigger the second popup
+const shareApkCard2 = document.querySelector('.share-apk-card-2');
+if (shareApkCard2) {
+  shareApkCard2.addEventListener('click', showFreedom2Popup);
+}
+// --------------------------------------------------------------3--------------------------------------------------
+
+document.addEventListener('DOMContentLoaded', () => {
+    const card = document.getElementById('customer-list-card');
+    const popupOverlay = document.getElementById('popup-overlay');
+    const backButton = document.querySelector('.popup-2-content .back-button');
+
+    // Open the popup when the card is clicked
+    card.addEventListener('click', () => {
+        popupOverlay.classList.add('active');
+    });
+
+    // Close the popup when the back button is clicked
+    backButton.addEventListener('click', () => {
+        popupOverlay.classList.remove('active');
+    });
+
+    // Optional: Close popup when clicking outside the content
+    popupOverlay.addEventListener('click', (e) => {
+        if (e.target === popupOverlay) {
+            popupOverlay.classList.remove('active');
+        }
+    });
+});
+
+
+// =========================================================================================
+
+// Get the modal element
+const modal = document.getElementById('popupModal');
+
+// Get the card that opens the modal
+const openModalCard = document.querySelector('.add-locker-popup-card');
+
+// Get the close button
+const closeButton = document.querySelector('.close-button');
+
+// Function to open the modal
+function openModal() {
+  modal.style.display = 'block';
+}
+
+// Function to close the modal
+function closeModal() {
+  modal.style.display = 'none';
+}
+
+// Event listeners to handle clicks
+openModalCard.addEventListener('click', openModal);
+
+closeButton.addEventListener('click', closeModal);
+
+// Close the modal when the user clicks outside of it
+window.addEventListener('click', (event) => {
+  if (event.target === modal) {
+    closeModal();
+  }
+});
+
+
+// ---------------------------5555-------------------------------------=
+function togglePopup5() {
+    const popup = document.getElementById('popup-container5');
+    popup.classList.toggle('show');
+}
+
+document.getElementById('popup-container5').addEventListener('click', function(event) {
+    if (event.target === this) {
+        togglePopup5();
+    }
+});
+
+
+// ---------------------------------------------------
+function togglePopup6() {
+    const popup = document.getElementById('popup-container6');
+    popup.classList.toggle('show');
+}
+
+document.getElementById('popup-container6').addEventListener('click', function(event) {
+    if (event.target === this) {
+        togglePopup6();
+    }
+});
+</script>
+
+
+
+<!-- =================================================================================================== -->
+
+
+
+
+<script>
+    function togglePopAdvanceCustomer() {
+    const modal = document.getElementById('advanceCustomerModal');
+    // Check if the modal is currently hidden
+    if (modal.classList.contains('advance-hidden')) {
+        // If hidden, show it (remove the hidden class)
+        modal.classList.remove('advance-hidden');
+    } else {
+        // If visible, hide it (add the hidden class)
+        modal.classList.add('advance-hidden');
+    }
+}
+
+// Optional: Close the modal if the user clicks outside of it
+window.onclick = function(event) {
+    const modal = document.getElementById('advanceCustomerModal');
+    // Check if the click event target is the modal itself (the dark overlay)
+    if (event.target === modal) {
+        modal.classList.add('advance-hidden');
+    }
+}
+
+// Optional: Close the modal when the ESC key is pressed
+document.addEventListener('keydown', function(event) {
+    const modal = document.getElementById('advanceCustomerModal');
+    if (event.key === 'Escape' && !modal.classList.contains('advance-hidden')) {
+        modal.classList.add('advance-hidden');
+    }
+});
+
+// Initial state: hide the modal when the page loads
+document.addEventListener('DOMContentLoaded', function() {
+    const modal = document.getElementById('advanceCustomerModal');
+    if (modal) {
+        modal.classList.add('advance-hidden');
+    }
+});
+</script>
+
+
+
+
+
+<script>
+    function electrotogglepop() {
+    // Get the modal element by its unique ID
+    const modal = document.getElementById('skg-qr-modal');
+    
+    // Toggle the display property
+    if (modal.style.display === 'block') {
+        modal.style.display = 'none'; // Hide the modal
+    } else {
+        modal.style.display = 'block'; // Show the modal
+    }
+}
+
+// OPTIONAL: Close the modal if the user clicks outside of the content
+window.onclick = function(event) {
+    const modal = document.getElementById('skg-qr-modal');
+    if (event.target == modal) {
+        modal.style.display = 'none';
+    }
+}
+</script>
+
+
+
+<script>
+    function electrotogglepop() {
+    const modal = document.getElementById('skg-qr-modal');
+    
+    // Toggle the 'is-visible' class to show/hide and enable CSS transitions
+    modal.classList.toggle('is-visible'); 
+
+    // Manually toggle the display property based on the class presence
+    if (modal.classList.contains('is-visible')) {
+        modal.style.display = 'block'; 
+    } else {
+        // Delay hiding the modal until the transition is complete (0.3s as set in CSS)
+        setTimeout(() => {
+            modal.style.display = 'none';
+        }, 300);
+    }
+}
+
+// OPTIONAL: Close the modal if the user clicks outside of the content
+window.onclick = function(event) {
+    const modal = document.getElementById('skg-qr-modal');
+    if (event.target == modal) {
+        // Close the modal by removing the class
+        modal.classList.remove('is-visible');
+        // Hide the modal after the transition
+        setTimeout(() => {
+            modal.style.display = 'none';
+        }, 300);
+    }
+}
+</script>
+
+
+
+
+
+
+ <script>
+// Function to toggle the display of the popup
+function togglebusiPopup5() {
+    const popup = document.getElementById('businessAnalyticsPopup');
+    if (popup.style.display === 'none' || popup.style.display === '') {
+        popup.style.display = 'flex'; // Show the popup
+    } else {
+        popup.style.display = 'none'; // Hide the popup
+    }
+}
+
+// Function to close popup when clicking outside (on the overlay)
+document.addEventListener('DOMContentLoaded', () => {
+    const popupOverlay = document.getElementById('businessAnalyticsPopup');
+
+    popupOverlay.addEventListener('click', (event) => {
+        // Only close if the click occurred directly on the overlay element
+        if (event.target === popupOverlay) {
+            togglebusiPopup5();
+        }
+    });
+});
+
+</script>
+
+
+
+    <script>
+function toggleinvoicePopup5() {
+    // #invoiceListPopup ID वाला तत्व चुनें
+    const popup = document.getElementById('invoiceListPopup');
+
+    // 'invoice-is-open' क्लास को टॉगल करें
+    // अगर क्लास है, तो हटा देगा (बंद करेगा)
+    // अगर क्लास नहीं है, तो जोड़ देगा (खोलेगा)
+    popup.classList.toggle('invoice-is-open');
+}
+</script>
+
+
+
+<script>
+
+
+// पॉपअप खोलने/बंद करने का फ़ंक्शन
+function toggleMpinPopup() {
+    const popup = document.getElementById('mpinUpdatePopup');
+    
+    // अगर स्टाइल में 'none' है (छिपा हुआ), तो उसे 'flex' (दिखाओ) कर दो
+    if (popup.style.display === 'flex') {
+        popup.style.display = 'none';
+    } else {
+        popup.style.display = 'flex';
+    }
+}
+
+// पासवर्ड दिखाने/छिपाने का फ़ंक्शन
+function mpinToggleVisibility(inputId) {
+    const inputField = document.getElementById(inputId);
+    const icon = inputField.nextElementSibling.querySelector('i');
+
+    if (inputField.type === 'password') {
+        inputField.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash'); // आंख बंद करने वाला आइकॉन
+    } else {
+        inputField.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye'); // आंख खुली रखने वाला आइकॉन
+    }
+}
+
+// (वैकल्पिक) पॉपअप के बाहर क्लिक करने पर बंद करने के लिए 
+document.addEventListener('DOMContentLoaded', () => {
+    const popupOverlay = document.getElementById('mpinUpdatePopup');
+    
+    popupOverlay.addEventListener('click', (e) => {
+        // यह चेक करता है कि क्लिक ठीक ओवरले पर हुआ है (न कि कंटेंट बॉक्स पर)
+        if (e.target === popupOverlay) {
+            toggleMpinPopup(); 
+        }
+    });
+
+    // फ़ॉर्म सबमिट करने पर डिफ़ॉल्ट एक्शन को रोकना (आप इसे अपनी API कॉल से बदल सकते हैं)
+    const form = document.querySelector('.mpin-update-form');
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('MPIN Update Request Submitted! (This is a demo)');
+        // toggleMpinPopup(); // आप सबमिट के बाद पॉपअप बंद कर सकते हैं
+    });
+});
+
+// =========================================================================================================================
+
+
+
+
+</script>
+
+
+
+
+
+ 
+
+
+    <script>
+        // JavaScript Function
+        /**
+         * Function to toggle the visibility of the EMI details popup.
+         * The function name 'toggleSubmitPopup' is used as requested.
+         */
+        function toggleSubmitPopup() {
+            const popup = document.getElementById('emiPopup');
+            // Toggle the 'display: flex' property to show/hide the popup
+            if (popup.style.display === 'flex') {
+                popup.style.display = 'none';
+            } else {
+                popup.style.display = 'flex';
+            }
+        }
+    </script>
+
+</body>
+</html>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">

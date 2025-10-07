@@ -1,0 +1,4834 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+/* General Styles */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f0f2f5;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+}
+
+.dashboard-container {
+    width: 100%;
+    max-width: 100%;
+    background-color: #fff;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: hidden;
+}
+
+/* --- Top Bar --- */
+.dashboard-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: linear-gradient(90deg, #1f2a4a, #0d1222);
+    color: #fff;
+}
+
+.profile-section {
+    display: flex;
+    align-items: center;
+}
+
+.profile-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid #fff;
+    margin-right: 10px;
+}
+
+.greeting-text {
+    font-size: 1em;
+    font-weight: 600;
+    margin-left: 5px;
+}
+
+.top-bar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.action-icon-wrapper {
+   width: 35px;
+    height: 35px;
+    /* background-color: rgba(255, 255, 255, 0.1); */
+    border-radius: 50%;
+    display: flex
+;
+    justify-content: center;
+    align-items: center;
+    font-size: 1em;
+    cursor: pointer;
+    border: 2px solid yellowgreen;
+}
+
+.emi-button {
+    background-color: #ff5722;
+    padding: 6px 15px;
+    border-radius: 15px;
+    font-size: 0.9em;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* --- Hero Section --- */
+/* --- Slider Container (Controls overall size) --- */
+.slider-container {
+    width: 100%; /* Full width */
+    overflow: hidden;
+    position: relative;
+    /* Use a responsive height unit (e.g., 50% of viewport height) */
+    height: 50vh; 
+    min-height: 250px; /* Optional: Ensure a minimum size on tiny screens */
+    max-height: 800px; /* Optional: Prevent it from getting too large on huge screens */
+    background: #05033e;
+}
+
+/* --- Inner Wrapper (Handles padding) --- */
+.slider-inner-wrapper {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    padding: 10px; /* Apply padding here for the border effect */
+}
+
+/* --- Slider Images (Stack and Animate) --- */
+.slider-img {
+    width: calc(100% - 20px); /* 100% minus the left and right padding (10px + 10px) */
+    height: calc(100% - 20px); /* 100% minus the top and bottom padding (10px + 10px) */
+    position: absolute;
+    top: 10px; /* Aligned with padding */
+    left: 10px; /* Aligned with padding */
+    opacity: 0; 
+    /* This ensures images fill the container nicely without being stretched */
+    object-fit: cover; 
+    transition: opacity 2s ease-in-out;
+}
+
+/* --- Keyframes for 3-Image Sequential Fade --- */
+/* The total cycle time is T seconds. Each image is visible for T/3 seconds. */
+/* Total animation time is set to 9s (3s per image) */
+@keyframes image-fade {
+    /* Image 1 (0% to 33.33% visibility) */
+    0% { opacity: 1; }
+    30% { opacity: 1; } /* Visible for 30% of the time (e.g., 0s to 2.7s) */
+    33.33% { opacity: 0; } /* Fade out by 33.33% mark (e.g., 3s) */
+
+    /* Image 2 (33.33% to 66.66% visibility) */
+    33.34% { opacity: 0; } 
+    33.35% { opacity: 1; } /* Start fading in immediately after 1 finishes */
+    63.35% { opacity: 1; }
+    66.66% { opacity: 0; } /* Fade out by 66.66% mark (e.g., 6s) */
+
+    /* Image 3 (66.66% to 100% visibility) */
+    66.67% { opacity: 0; }
+    66.68% { opacity: 1; } /* Start fading in immediately after 2 finishes */
+    96.68% { opacity: 1; }
+    100% { opacity: 0; } /* Fade out by 100% mark (e.g., 9s) */
+}
+
+/* --- Apply Animation with Delays --- */
+/* Total Animation Duration is 9s (3 images * 3s visibility each) */
+.slider-img {
+    animation: image-fade 9s infinite linear;
+}
+
+/* Image 1: Starts immediately */
+.slider-img:nth-child(1) {
+    animation-delay: 0s;
+}
+
+/* Image 2: Starts after 1/3 of the total time (9s / 3 = 3s) */
+.slider-img:nth-child(2) {
+    animation-delay: 3s;
+}
+
+/* Image 3: Starts after 2/3 of the total time (9s * 2/3 = 6s) */
+.slider-img:nth-child(3) {
+    animation-delay: 6s;
+}
+
+/* --- Main Content --- */
+.dashboard-main-content {
+    position: relative;
+    padding: 20px;
+    background: #05033e;
+}
+
+
+
+.section-container {
+    margin-bottom: 30px;
+}
+/* 
+.section-title {
+    font-size: 1.2em;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 15px;
+    padding-left: 10px;
+    border-left: 4px solid #ff8c00;
+}
+
+.anti-theft-title {
+    background: linear-gradient(90deg, #6c5ce7, #4834d4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    border-left-color: #6c5ce7;
+} */
+
+.button-container {
+    display: flex;
+    justify-content: center; /* Horizontally centers the item */
+    align-items: center; /* Vertically centers the item (if container has a height) */
+    width: 100%; /* Ensures the container spans the full width */
+}
+
+.freedom-anti-theft-button {
+    /* Your existing button styles go here */
+    border: none;
+    padding: 12px 40px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.1em;
+    font-weight: 600;
+    color: #000;
+    text-align: center;
+    cursor: pointer;
+        border-bottom-right-radius: 40px;
+        border-bottom-left-radius: 40px;
+        margin-bottom: 20px;
+    background: linear-gradient(
+        180deg,
+        #ff9933 0%,
+        #ffffff 50%,
+        #138808 100%
+    );
+    box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.5), 
+                inset 0 -2px 4px rgba(0, 0, 0, 0.1), 
+                0 4px 8px rgba(0, 0, 0, 0.2);
+              
+}
+
+
+
+
+
+/* ---------------------------------------------- */
+
+
+.freedom-anti-theft-button2 {
+    /* Your existing button styles go here */
+    border: none;
+    padding: 12px 40px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.1em;
+    font-weight: 600;
+    color: #ffffff;
+    text-align: center;
+    cursor: pointer;
+        border-bottom-right-radius: 40px;
+        border-bottom-left-radius: 40px;
+        margin-bottom: 20px;
+    background: linear-gradient(
+        180deg,
+        #585858 0%,
+        #2d2c2c 50%,
+        #000000 100%
+    );
+    box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.5), 
+                inset 0 -2px 4px rgba(0, 0, 0, 0.1), 
+                0 4px 8px rgba(0, 0, 0, 0.2);
+                border-bottom: 6px solid gray;
+                
+}
+/* ---------------------------------------------- */
+
+
+.freedom-anti-theft-button3 {
+    /* Your existing button styles go here */
+    border: none;
+    padding: 12px 40px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.1em;
+    font-weight: 600;
+    color: #ffffff;
+    text-align: center;
+    cursor: pointer;
+        border-bottom-right-radius: 40px;
+        border-bottom-left-radius: 40px;
+        margin-bottom: 20px;
+    background: linear-gradient(
+        180deg,
+        #8f1212 0%,
+        #700e0e 50%,
+        #5c0707 100%
+    );
+    box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.5), 
+                inset 0 -2px 4px rgba(0, 0, 0, 0.1), 
+                0 4px 8px rgba(0, 0, 0, 0.2);
+                border-bottom: 6px solid rgb(170, 99, 99);
+                  /* margin-left:15px; */
+}
+
+/*  */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.dashboard-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 20px 10px;
+    border-radius: 30px; /* Apply border-radius to the main card */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease;
+    cursor: pointer;
+    position: relative; /* Essential for positioning the pseudo-element */
+    z-index: 0; /* Ensure the content is above the pseudo-element */
+    /* Set a background color for the card */
+}
+
+.dashboard-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    border-radius: 30px; /* Apply the same border-radius to the pseudo-element */
+    padding: 2px; /* This creates the border thickness */
+    background: linear-gradient(to right, #ff0000, #f1f1f1, #054a0a);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    z-index: -1; /* Place the pseudo-element behind the card content */
+}
+
+.dashboard-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+
+/* -================================================================================================= */
+
+.card-grid1 {
+    display: grid;
+    /* CHANGE IS HERE: Hamesha 3 barabar (equal) columns banayega */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 15px;
+    margin-bottom: 15px;
+}
+.dashboard-card1 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 20px 10px;
+    border-radius: 30px; /* Apply border-radius to the main card */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease;
+    cursor: pointer;
+    position: relative; /* Essential for positioning the pseudo-element */
+    z-index: 0; /* Ensure the content is above the pseudo-element */
+    /* Set a background color for the card */
+}
+
+.dashboard-card1::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    border-radius: 30px; /* Apply the same border-radius to the pseudo-element */
+    padding: 2px; /* This creates the border thickness */
+    background: linear-gradient(to right, #e8f25e, #646f03, #e4e457);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    z-index: -1; /* Place the pseudo-element behind the card content */
+}
+
+.dashboard-card1:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+@media (max-width: 534.40px) {
+
+    .card-grid1 {
+    display: grid;
+    /* CHANGE IS HERE: Hamesha 3 barabar (equal) columns banayega */
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 15px;
+    margin-bottom: 15px;
+}
+    
+}
+/* -=-=-================================================================================================== */
+.card-icon-wrapper {
+    width: 50px;
+    height: 50px;
+    /* background-color: #e0e7f5; */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2em;
+    color: #4834d4;
+    margin-bottom: 10px;
+    border-style: double;
+    border: 5px solid blue;
+}
+
+.card-icon-wrapper i{
+    font-family: "Font Awesome 6 Free";
+    font-weight: 600;
+    background-color: blue;
+    padding: 11px;
+    border-radius: 50%;
+    color: white;
+}
+.card-text {
+    font-size: 16px;
+    font-weight: 600;
+    color: #e1e1e1;
+    margin: 0;
+}
+
+
+.i-locker-section .section-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.i-locker-section .section-title {
+    border-left-color: #ff5722;
+    padding-left: 10px;
+    margin-bottom: 0;
+}
+
+.new-badge {
+    background-color: #ff5722;
+    color: #fff;
+    font-size: 0.7em;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 4px;
+}
+
+.i-locker-section .card-icon-wrapper {
+  
+    color: #ff007f;
+    border: 5px solid blue;
+}
+
+
+
+.emi-locker-btn-container {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.emi-locker-button {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px;
+    font-size: 1.1em;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(90deg, #ff007f, #8e2de2);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease;
+}
+
+.emi-locker-button:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+/* ---------------------------------------------------------------------------------------------------- */
+
+
+        /* --- Pop-up styles --- */
+        .freedom-popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: none; /* Initially hidden */
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .freedom-popup {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .freedom-popup-close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #333;
+        }
+
+        /* Class to make the pop-up visible */
+        .freedom-popup-overlay.is-visible {
+            display: flex;
+        }
+
+
+/* ---------------------------------------------------------------------------------------------- *//* --- Pop-up styles --- */
+.freedom-popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.freedom-popup {
+    background: #16325f;
+    padding: 1.5% 2%; /* Use percentage for padding to scale with container */
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    position: relative;
+    max-width: 1000px;
+    width: 90%;
+    color: #e6f0ff;
+    display: flex;
+    height: 70%;
+    flex-direction: column; /* Use flexbox for vertical alignment */
+    justify-content: space-between; /* Distribute space evenly */
+}
+
+/* Class to make the pop-up visible */
+.freedom-popup-overlay.is-visible {
+    display: flex;
+}
+
+/* Form header and close button */
+.form-header {
+    display: flex;
+    align-items: center;
+    padding-bottom: 2%; /* Use percentage for vertical padding */
+    color: white;
+}
+
+.freedom-popup-close-btn {
+    background: none;
+    border: none;
+    font-size: 4vh; /* Use vh for font size to scale with viewport height */
+    cursor: pointer;
+    color: #e6f0ff;
+    padding-right: 1.5vw; /* Use vw for horizontal padding */
+}
+
+.form-header h3 {
+    margin: 0;
+    font-size: 2.5vh; /* Use vh for font size */
+    font-weight: 500;
+    cursor: pointer; /* Added cursor pointer */
+}
+
+/* Form body and inputs */
+.add-customer-form {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: space-between;
+}
+
+.form-body {
+    flex-grow: 1; /* Allow form body to take up available space */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around; /* Distribute rows evenly */
+}
+
+/* New CSS to handle the two-column layout */
+.input-row {
+    display: flex;
+    gap: 2vw; /* Use vw for gap */
+}
+
+.input-group {
+    flex: 1;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 0.5vh; /* Use vh for margin */
+    font-size: 1.5vh; /* Use vh for font size */
+    color: #b0c4de;
+}
+
+.form-input {
+    width: 100%;
+    padding: 1vh 1vw; /* Use vh and vw for padding */
+    background-color: #1a2a46;
+    border: 1px solid #2f4561;
+    border-radius: 5px;
+    color: #e6f0ff;
+    font-size: 1.8vh; /* Use vh for font size */
+    box-sizing: border-box;
+}
+
+.form-input::placeholder {
+    color: #6a82a0;
+}
+
+.input-with-scan {
+    display: flex;
+    align-items: center;
+}
+
+.input-with-scan .form-input {
+    flex-grow: 1;
+}
+
+.scan-btn {
+    background-color: #1a2a46;
+    border: 1px solid #2f4561;
+    border-radius: 5px;
+    color: #b0c4de;
+    padding: 1vh 1vw;
+    margin-left: 1vw;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    font-size: 1.8vh;
+}
+
+.scan-btn .info-icon {
+    font-style: normal;
+    font-weight: bold;
+    font-size: 2.5vh;
+    margin-left: 0.5vw;
+}
+
+.terms-and-conditions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2vh;
+    color: #b0c4de;
+    font-size: 1.5vh;
+}
+
+.terms-and-conditions input[type="checkbox"] {
+    margin-right: 0.5vw;
+    transform: scale(1.2); /* Slightly increase checkbox size for visibility */
+}
+
+/* Modified Submit Button CSS */
+.submit-btn {
+    /* Padding is now relative to the font size */
+    padding: 0.7em 1.5em; /* This gives vertical and horizontal padding relative to the font size */
+    
+    /* Center the button */
+    display: block;
+    margin: 2vh auto 0; /* 'auto' centers a block element */
+
+    background: linear-gradient(90deg, #1e90ff, #0073e6);
+    border: none;
+    border-radius: 25px;
+    color: white;
+    font-size: 2.5vh; /* This size will be used to calculate the padding */
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 115, 230, 0.4);
+    
+    /* Optional: Add a transition for a smoother hover effect */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px); /* Lifts the button slightly on hover */
+    box-shadow: 0 6px 15px rgba(0, 115, 230, 0.6);
+}
+
+/* ========================================= */
+
+
+/* Other CSS rules... */
+
+.freedom1-popup-overlay {
+  /* Set display to none so it's hidden by default */
+  display: none; 
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex; /* Changed from default to flex for centering */
+  justify-content: center;
+  align-items: center;
+}
+
+.freedom1-popup-card {
+  background: #0d1a2f;
+  color: white;
+  border-radius: 20px;
+  padding: 20px;
+  width: 90%; /* Use percentage for flexibility */
+  max-width: 400px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+.freedom1-card-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.freedom1-back-arrow {
+  font-size: 2em; /* Use em for relative sizing */
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+.freedom1-header-text {
+  margin: 0;
+  font-size: 1.125em; /* Use em for relative sizing */
+  font-weight: normal;
+}
+
+.freedom1-card-body {
+  margin-bottom: 30px;
+}
+
+.freedom1-body-text-scan,
+.freedom1-body-text-customer {
+  margin: 5px 0;
+  font-size: 0.875em; /* Use em for relative sizing */
+  color: #a0a0a0;
+}
+
+.freedom1-qr-code-wrapper {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.freedom1-qr-code-border {
+  padding: 15px;
+  background-color: white;
+  border-radius: 10px;
+  display: inline-block;
+  max-width: 100%; /* Ensure it doesn't overflow on small screens */
+  box-sizing: border-box; /* Include padding in the element's total width */
+}
+
+.freedom1-qr-code-placeholder {
+  width: 250px;
+  height: 250px;
+  background-color: #f0f0f0;
+  background-image: linear-gradient(to right, #ffffa0 50%, #80ff80 50%);
+  background-size: 100% 100%;
+  border: 1px solid #ccc;
+  position: relative;
+}
+
+.freedom1-qr-code-placeholder::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('OIP.jpeg'); /* Replace with your actual QR code image URL */
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.freedom1-card-footer {
+  margin-top: 20px;
+}
+
+.freedom1-share-button {
+  background: linear-gradient(45deg, #1e90ff, #00bfff);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 12px 25px;
+  font-size: 1em; /* Use em for relative sizing */
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease;
+}
+
+.freedom1-share-button:hover {
+  transform: scale(1.05);
+}
+
+/* --- Media Queries for Smaller Screens --- */
+@media (max-width: 480px) {
+  .freedom1-popup-card {
+    padding: 15px; /* Reduce padding on smaller screens */
+  }
+
+  .freedom1-qr-code-placeholder {
+    width: 200px;
+    height: 200px; /* Reduce QR code size */
+  }
+
+  .freedom1-body-text-scan,
+  .freedom1-body-text-customer {
+    font-size: 0.8em; /* Further reduce font size */
+  }
+
+  .freedom1-share-button {
+    padding: 10px 20px; /* Adjust button padding */
+    font-size: 0.9em; /* Adjust button font size */
+  }
+
+  .greeting-text {
+    font-size: 10.5px;
+    font-weight: 600;
+    margin-left: 5px;
+}
+}
+/* =========================333333333================================= */
+
+.popup-2-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.popup-2-content {
+    background: linear-gradient(to bottom, #102a55, #0a1f3c);
+    border-radius: 15px;
+    width: 90%;
+    max-width: 400px;
+    padding: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    overflow-y: auto;
+    max-height: 90vh;
+}
+
+.popup-2-overlay.active {
+    display: flex;
+}
+
+/* Header Section */
+.popup-2-content .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 1.2rem;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #495057;
+    color: white;
+}
+
+.popup-2-content .header .back-button,
+.popup-2-content .header .search-icon {
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.popup-2-content .header .title {
+    font-weight: bold;
+}
+
+/* Search Bar */
+.search-bar {
+    position: relative;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 10px 10px 10px 40px;
+    border-radius: 25px;
+    border: none;
+    background-color: #1e3a6c;
+    color: #f1f1f1;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.search-bar i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #495057;
+}
+
+.total-results {
+    font-size: 0.9rem;
+    color: #afb3b6;
+}
+
+/* Filters */
+.filters {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.filter-button {
+    padding: 8px 15px;
+    border-radius: 20px;
+    background-color: #1e3a6c;
+    cursor: pointer;
+    font-size: 0.8rem;
+    border: 1px solid transparent;
+}
+
+.filter-button.active {
+    background-color: #007bff;
+    border-color: #f1f1f1;
+}
+
+.filter-icon {
+    margin-left: auto;
+    font-size: 1.2rem;
+    width: 20px;
+    margin-top: -35px;
+    color: whitesmoke;
+}
+
+/* Customer Card */
+.customer-card {
+    background-color: #0d1a3a;
+    border-radius: 15px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.card-header-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.card-header-actions .action-button {
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    border: none;
+    cursor: pointer;
+    color: #000;
+}
+
+.card-header-actions .yellow {
+    background-color: #ffc107;
+}
+
+.card-header-actions .qr-whatsapp {
+    display: flex;
+    gap: 10px;
+    margin-left: auto;
+    font-size: 1.5rem;
+}
+
+.qr-whatsapp i:last-child {
+    color: #25d366; /* WhatsApp green */
+}
+
+/* Details Section */
+.card-details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.detail-row {
+    display: flex;
+    align-items: center;
+    gap: 10px; color:#fff;
+    font-size: 15px;
+}
+
+.detail-row i {
+    color: #007bff;
+    width: 20px;
+    text-align: center;
+}
+
+.status-row {
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.status-buttons {
+    display: flex;
+    gap: 5px;
+}
+
+.status-button {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    border: 1px solid #f1f1f1;
+    background-color: transparent;
+    color: #f1f1f1;
+}
+
+.status-button.active {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+.status-text {
+    font-size: 0.9rem;
+    color: #f1f1f1;
+    margin-left: 30px;
+}
+
+/* Lock/Unlock Buttons */
+.card-actions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.card-actions .action-button {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.card-actions .blue {
+    background-color: #007bff;
+}
+
+.card-actions .red {
+    background-color: #dc3545;
+}
+
+.card-actions .green {
+    background-color: #28a745;
+}
+/* -=-=-=-=-=-===-=-=-=-=-=-=-=-=======================================-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=- */
+
+
+@media (max-width: 480px) {
+.card-header-actions .action-button {
+    padding: 7px 9px;
+    border-radius: 20px;
+    font-size: 13px;
+    border: none;
+    cursor: pointer;
+    color: #000;
+    margin-bottom: 10px;
+}
+.card-header-actions{
+    gap: 5px;
+}
+.popup-2-content .header .title {
+    font-weight: bold;
+    font-size: 18px;
+}
+}
+
+@media (max-width:400px) {
+.card-header-actions .action-button {
+    padding: 7px 9px;
+    border-radius: 20px;
+    font-size: 13px;
+    border: none;
+    cursor: pointer;
+    color: #000;
+    margin-bottom: 10px;
+}
+.card-header-actions{
+    gap: 2px;
+}
+.popup-2-content .header .title {
+    font-weight: bold;
+    font-size: 15px;
+}
+}
+
+
+/* ===================================== */
+
+
+/* Modal Background */
+.modal {
+  display: block;
+  position: fixed;
+  z-index: 999;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.8);
+}
+
+/* Modal Content */
+.modal-content {
+  background: #0f172a; /* dark navy blue */
+  color: #fff;
+  margin: 2% auto;
+  padding: 20px;
+  border-radius: 12px;
+  width: 80%;
+  max-width: 950px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+/* Close Button */
+.close-button {
+  float: right;
+  font-size: 26px;
+  cursor: pointer;
+  color: #fff;
+}
+
+/* Heading */
+.form-container h2 {
+  margin-bottom: 20px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* Form Rows */
+.form-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 15px;
+}
+
+.form-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-size: 14px;
+  margin-bottom: 6px;
+  color: #9ca3af;
+}
+
+/* Input Fields */
+.form-group input {
+  background: #1e293b;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 14px;
+}
+
+.form-group input::placeholder {
+  color: #64748b;
+}
+
+.full-width {
+  flex: 100%;
+}
+
+/* IMEI Scan Button */
+.imei-box {
+  display: flex;
+  align-items: center;
+}
+
+.scan-btn {
+  background: #1e293b;
+  border: none;
+  margin-left: 8px;
+  padding: 10px 16px;
+  border-radius: 6px;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* Terms */
+.terms {
+  display: flex;
+  align-items: center;
+  margin: 15px 0;
+}
+
+.terms label {
+  margin-left: 8px;
+  font-size: 14px;
+}
+
+/* Submit Button */
+.submit-button {
+  background: linear-gradient(to right, #2563eb, #1d4ed8);
+  color: white;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+  margin: auto;
+  transition: 0.3s;
+  text-align: center;
+  align-items: center;
+  
+}
+
+.submit-button:hover {
+  background: linear-gradient(to right, #1d4ed8, #2563eb);
+}
+
+
+
+
+.form-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px; /* gap between checkbox and button */
+  margin-top: 20px;
+}
+
+.terms {
+  display: flex;
+  align-items: center;
+}
+
+.terms label {
+  margin-left: 8px;
+  font-size: 14px;
+  color: #fff;
+}
+#popupModal {
+  display: none; /* This is the key. It keeps the modal hidden by default. */
+  position: fixed;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgb(0,0,0);
+  background-color: rgba(0,0,0,0.4);
+}
+
+/* -=-=-=-=-=-===============================================================================-=-=-=-=0=0=0=-=0=-= */
+
+.popup-container5 {
+    display: none; /* Initially hidden */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.popup-container5.show {
+    display: flex; /* Show when the 'show' class is added */
+}
+
+.popup-content5 {
+    background-color: #2c2f46;
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 400px;
+    position: relative;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
+}
+
+.close-btn5 {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.header5 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.title5 {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.search-bar5 {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background-color: #1e1f2b;
+    border-radius: 25px;
+    padding: 5px 15px;
+    margin-bottom: 15px;
+}
+
+.search-bar5 i {
+    color: #777;
+    margin-right: 10px;
+}
+
+.search-bar5 input {
+    background: transparent;
+    border: none;
+    color: #fff;
+    width: 100%;
+    outline: none;
+}
+
+.search-bar5 input::placeholder {
+    color: #777;
+}
+
+.search-btn5 {
+    background-color: #3b3e5e;
+    border: none;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.total-results5 {
+    color: #aaa;
+    font-size: 0.9em;
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+.filter-buttons5 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1e1f2b;
+    border-radius: 25px;
+    padding: 5px;
+    margin-bottom: 20px;
+}
+
+.filter-btn5 {
+    flex: 1;
+    background-color: transparent;
+    border: none;
+    color: #fff;
+    padding: 10px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.filter-btn5.active {
+    background-color: #007bff; /* A nice blue color */
+}
+
+.filter-icon5 {
+    color: #007bff;
+    margin-left: 10px;
+    font-size: 1.2em;
+}
+
+.customer-card5 {
+    background-color: #2c2f46;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.card-header5 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.header-buttons5 .edit-btn5 {
+    background-color: #3b3e5e;
+    color: #fff;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    margin-right: 5px;
+    cursor: pointer;
+    margin-bottom: 6px;
+}
+
+.qr-whatsapp5 i {
+    font-size: 24px;
+    margin-left: 10px;
+    cursor: pointer;
+}
+
+.fa-qrcode {
+    color: #fff;
+}
+
+.fa-whatsapp {
+    color: #25D366;
+}
+
+.card-details5 .row5 {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.card-details5 .row5 i {
+    color: #007bff;
+    margin-right: 10px;
+    width: 20px;
+    text-align: center;
+}
+
+.card-details5 .row5 p {
+    margin: 0;
+    color: #aaa;
+}
+
+.status-buttons5 {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+}
+
+.status-buttons5 span, .status-buttons5 button {
+    font-size: 0.7em;
+    padding: 5px 10px;
+    border-radius: 15px;
+    margin-left: 5px;
+    border: none;
+    color: white;
+}
+
+.status-new5 {
+    background-color: #4CAF50; /* Green */
+}
+
+.status-inactive5 {
+    background-color: #d9534f; /* Red */
+}
+
+.status-open5 {
+    background-color: #5bc0de; /* Light blue */
+}
+
+.more-icon5 {
+    color: #fff;
+    margin-left: 10px;
+}
+
+.card-actions5 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.card-actions5 i {
+    font-size: 20px;
+    color: #007bff;
+}
+
+.card-actions5 .download-icon5 {
+    color: #fff;
+}
+
+.card-actions5 .lock-icon5, .card-actions5 .unlock-icon5 {
+    color: #fff;
+}
+
+.action-btn5 {
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.lock-btn5 {
+    background-color: #d9534f; /* Red */
+}
+
+.unlock-btn5 {
+    background-color: #4CAF50; /* Green */
+}
+
+
+/* ==================================Profile popup================================================= */
+
+
+/* ------------------------------------------------------------------ */
+/* Basic styling for the existing profile section (optional, but for context) */
+.profile-section {
+    display: flex;
+    align-items: center;
+    padding: 4px;
+    /* background: #1e1e1e; */
+    color: #ffffff;
+    cursor: pointer;
+    border-radius: 8px;
+    /* margin: 20px; */
+    /* box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5); */
+}
+.action-icon-wrapper {
+    margin-right: 10px;
+    font-size: 24px;
+    color: #007bff; /* Blue color for the icon */
+}
+.greeting-text {
+    font-size: 1.1em;
+    font-weight: 500;
+}
+/* ------------------------------------------------------------------ */
+
+
+/* 1. Modal Backdrop and Structure */
+.profilepop-modal-backdrop {
+    /* 👇 Ensures the modal is hidden on page load */
+    display: none;
+    /* Position over everything */
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    /* Semi-transparent dark overlay */
+    background: rgba(0,0,0,0.8);
+    /* Center content */
+    justify-content: center;
+    align-items: center;
+}
+
+/* 2. Scrollbar Hiding Rules (New Addition) */
+/* For WebKit browsers (Chrome, Safari, Edge) and most mobile platforms */
+.profilepop-modal-content::-webkit-scrollbar {
+    display: none; /* Hides the scrollbar */
+}
+
+/* For Microsoft Edge and Internet Explorer (alternative method) */
+.profilepop-modal-content {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+}
+/* ---------------------------------------- */
+
+
+.profilepop-modal-content {
+    /* Modal box size and appearance */
+    background: rgba(15, 4, 40, 0.8); /* Dark gradient for depth */
+    padding: 25px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+    color: #f0f0f0;
+    /* To prevent the content from closing the modal when clicked */
+    pointer-events: auto;
+
+    /* CRITICAL FIXES FOR SCROLLING */
+    max-height: 95vh;
+    /* Enable vertical scrolling for the content if it exceeds the max-height */
+    overflow-y: auto;
+    height: auto;
+    
+    /* SCROLLBAR HIDING ADDITIONS (see block above as well) */
+    -ms-overflow-style: none;  /* For IE and Edge */
+    scrollbar-width: none;     /* For Firefox */
+}
+
+/* 3. Header and Close Button */
+.profilepop-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    /* Keep the header border */
+    border-bottom: 1px solid #333;
+    padding-bottom: 15px;
+
+    /* Ensure header stays visible when scrolling the content */
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    /* Must match the background of the modal content for seamless look */
+    background: rgba(15, 4, 40, 0.8);
+}
+
+.profilepop-header-title {
+    font-size: 1.6em;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.profilepop-close-btn {
+    color: #aaa;
+    font-size: 30px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    line-height: 1;
+    padding: 5px;
+    transition: color 0.2s;
+}
+
+.profilepop-close-btn:hover {
+    color: #fff;
+}
+
+/* 4. Profile Image Styling */
+.profilepop-image-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.profilepop-profile-img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #007bff;
+    box-shadow: 0 0 15px rgba(0, 123, 255, 0.5);
+}
+
+.profilepop-camera-icon {
+    position: absolute;
+    bottom: 0;
+    /* Center the container then move it to the right */
+    left: 50%;
+    transform: translate(20px, 0);
+    background-color: #007bff;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border: 2px solid #1c1c1c;
+}
+
+.profilepop-camera-icon i {
+    color: #ffffff;
+    font-size: 16px;
+}
+
+/* 5. Two-Column Grid Layout for Inputs */
+.profilepop-details-grid {
+    display: grid;
+    /* Creates the two-column layout */
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 15px;
+    /* Add padding-bottom to ensure the last inputs aren't cut off by the scrollbar */
+    padding-bottom: 20px;
+}
+
+.profilepop-input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Classes for spanning columns */
+.profilepop-col-span-1 { grid-column: span 1; }
+.profilepop-col-span-2 { grid-column: span 2; }
+
+.profilepop-label {
+    margin-bottom: 5px;
+    font-size: 0.9em;
+    color: #b0b0b0;
+}
+
+.profilepop-input {
+    padding: 12px;
+    border: 1px solid #444;
+    border-radius: 8px;
+    background: rgba(15, 4, 40, 0.8);
+    color: #ffffff;
+    font-size: 1em;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.profilepop-input:focus {
+    border-color: #007bff;
+}
+
+/* Mobile responsiveness: switch to a single column on small screens */
+@media (max-width: 550px) {
+    .profilepop-details-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    .profilepop-col-span-1, .profilepop-col-span-2 {
+        grid-column: span 1;
+    }
+    .profilepop-camera-icon {
+        /* FIXED: Adjust icon position to look correct on mobile */
+        left: calc(50% + 25px); /* Move a little more to the right */
+        transform: translate(-50%, 0);
+    }
+    .action-icon-wrapper {
+    margin-right: 0px;
+    font-size: 18px;
+    color: #007bff; /* Blue color for the icon */
+}
+.greeting-text {
+    font-size: 12px;
+    font-weight: 300;
+}
+
+.dashboard-top-bar {
+
+    padding: 15px 10px;}
+}
+
+
+/* ============================================================================= */
+
+
+
+/* 1. मोडल ओवरले (पूरी स्क्रीन कवर करता है) */
+.support-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; 
+    /* पॉपअप के बाहर क्लिक करने पर बंद करने के लिए JavaScript का उपयोग करें */
+}
+
+/* 2. मोडल कंटेंट बॉक्स (पॉप-अप की मुख्य बॉडी) */
+.support-modal-content {
+    width: 90%; 
+    max-width: 380px; /* इमेज के अनुसार थोड़ी कम चौड़ाई */
+    background: #0d1226; 
+    padding: 20px 20px 30px 20px; /* इमेज के अनुसार पैडिंग एडजस्ट की */
+    border-radius: 20px; 
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    color: white; 
+    /* इमेज के डार्क बैकग्राउंड ग्रेडिएंट को मैच करने की कोशिश */
+    background: linear-gradient(180deg, #101538 0%, #0d1226 100%);
+    position: relative; /* क्लोज बटन के लिए */
+    box-sizing: border-box;
+    display: flex; /* चाइल्ड एलिमेंट्स को अलाइन करने के लिए */
+    flex-direction: column;
+    align-items: center; /* सेंटर अलाइनमेंट */
+}
+
+/* 3. क्लोज बटन */
+.support-close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 24px;
+    color: #a0a8bf; /* ग्रेइश रंग */
+    cursor: pointer;
+    z-index: 1001; /* सुनिश्चित करें कि यह ऊपर रहे */
+}
+
+/* 4. हेडर (24/7 Support और बैक बटन) - इमेज में यह टॉप-लेफ्ट में है */
+.support-header {
+    display: flex;
+    align-items: center;
+    width: 100%; /* पूरी चौड़ाई लें */
+    position: absolute; /* कंटेंट के ऊपर रखें */
+    top: 20px;
+    left: 20px;
+    padding-bottom: 0; /* कोई अतिरिक्त पैडिंग नहीं */
+}
+
+.support-back-btn {
+    font-size: 24px;
+    font-weight: bold;
+    margin-right: 15px;
+    cursor: pointer;
+    color: #a0a8bf; 
+}
+
+.support-title {
+    font-size: 18px;
+    font-weight: 500;
+    color: #a0a8bf;
+}
+
+
+/* 5. मुख्य कार्ड (नंबर लिस्ट वाला) */
+.support-main-card {
+    background: #1e244d; 
+    border-radius: 20px;
+    padding: 20px 15px;
+    margin-top: 60px; /* हेडर से नीचे करने के लिए */
+    margin-bottom: 20px;
+    background: linear-gradient(145deg, #1e244d 0%, #151a3a 100%);
+    position: relative;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+    width: calc(100% - 30px); /* पैडिंग के कारण एडजस्ट करें */
+    max-width: 340px; /* इमेज के अनुसार */
+}
+
+/* 6. हेडसेट आइकन रैपर और इमेज */
+.support-headset-icon-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.support-headset-img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #2b3054; /* इमेज के अनुसार गहरे नीले रंग का बैकग्राउंड */
+    box-shadow: 0 0 0 8px rgba(43, 48, 84, 0.4); /* बाहरी रिंग इफ़ेक्ट */
+    object-fit: cover; /* सुनिश्चित करें कि इमेज सर्कल में फिट हो */
+    padding: 10px; /* आइकन को थोड़ा छोटा दिखने के लिए */
+    box-sizing: border-box;
+}
+
+
+.support-call-heading {
+    text-align: center;
+    font-size: 18px;
+    font-weight: 600;
+    color: white;
+    margin-top: 15px;
+    margin-bottom: 20px;
+}
+
+/* 7. कांटेक्ट लिस्ट */
+.support-contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; 
+}
+
+.support-contact-item {
+    display: flex;
+    align-items: center;
+    background-color: #2b3054; /* इमेज के अनुसार गहरे नीले रंग का बैकग्राउंड */
+    padding: 12px 15px;
+    border-radius: 10px;
+}
+
+.support-phone-icon {
+    font-size: 18px;
+    color: #8c90b0; 
+    margin-right: 15px;
+}
+
+.support-number {
+    flex-grow: 1; 
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* 8. व्हाट्सएप लिंक/आइकन */
+.support-whatsapp-link {
+    display: flex; /* आइकन को सेंटर करने के लिए */
+    justify-content: center;
+    align-items: center;
+    width: 40px; /* बटन की चौड़ाई */
+    height: 40px; /* बटन की ऊँचाई */
+    background-color: #4CAF50; /* व्हाट्सएप का हरा रंग */
+    border-radius: 10px; /* इमेज के अनुसार गोल कॉर्नर */
+    text-decoration: none; /* अगर लिंक है तो अंडरलाइन हटाएँ */
+}
+
+.support-whatsapp-icon {
+    display: block;
+    width: 24px; /* आइकन का आकार */
+    height: 24px;}
+    
+.support-whatsapp-icon {
+    font-size: 22px;
+    color: #4CAF50; /* व्हाट्सएप का हरा रंग */
+}
+
+/* 7. ईमेल लिंक */
+.support-email-link {
+    display: flex;
+    align-items: center;
+     background-color: transparent; /* इमेज में सफेद बॉक्स */
+    color: whitesmoke;  /* टेक्स्ट का रंग गहरा नीला */
+    padding: 12px 15px;
+    border-radius: 10px;
+    text-decoration: none; /* अंडरलाइन हटाएँ */
+    margin-bottom: 15px;
+    font-weight: 500;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.support-mail-icon {
+    font-size: 20px;
+    color: #d9534f; /* मेल आइकन का लाल रंग */
+    margin-right: 15px;
+}
+
+.support-email-text {
+    font-size: 15px;
+}
+
+/* 8. टाइमिंग बॉक्स */
+.support-timing-box {
+    display: flex;
+    align-items: center;
+    background-color: transparent; /* इमेज में सफेद बॉक्स */
+    color: whitesmoke; 
+    padding: 12px 15px;
+    border-radius: 10px;
+    font-weight: 500;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.support-clock-icon {
+    font-size: 20px;
+    color: #5bc0de; /* क्लॉक आइकन का नीला रंग */
+    margin-right: 15px;
+}
+
+.support-time-text {
+    font-size: 15px;
+}
+
+/* आप अपने प्रोजेक्ट की आवश्यकतानुसार .action-icon-wrapper को स्टाइल कर सकते हैं */
+/* .action-icon-wrapper { ... } */
+
+
+/* ==================================================================================== *//* =================================================== */
+/* 1. Modal Overlay and Container (FULLY RESPONSIVE) */
+/* =================================================== */
+.emi-modal-overlay {
+    /* Full screen overlay */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* Class to hide the modal initially */
+.emi-hidden {
+    display: none;
+}
+
+.emi-modal-content {
+    /* Mobile-First: By default, take up almost the entire screen */
+    width: 100%;
+    height: 100%;
+    max-width: none; /* Reset max-width for small screens */
+    max-height: none; /* Reset max-height for small screens */
+    
+    background: linear-gradient(180deg, #001f40 0%, #1a0033 100%);
+    color: white;
+    padding: 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    z-index: 1001; 
+    
+    /* Animation for smooth appearance (Optional) */
+    transform: translateY(0);
+    transition: transform 0.3s ease-out;
+}
+
+/* ---------------------------------------------------- */
+/* MEDIA QUERY for Tablet and Desktop (Larger Screens) */
+/* ---------------------------------------------------- */
+@media (min-width: 576px) {
+    .emi-modal-content {
+        /* Set specific maximum sizes for a better desktop/tablet view */
+        width: 90%;
+        max-width: 450px; /* Standard modal width */
+        height: 90vh; /* Use 90% of viewport height */
+        max-height: 600px; /* Limit max height */
+        border-radius: 12px; /* Add rounded corners on desktop */
+    }
+}
+
+
+/* =================================================== */
+/* 2. Header Bar and Buttons */
+/* =================================================== */
+.emi-header-bar {
+    display: flex;
+    align-items: center;
+    padding: 15px 15px; /* Increased horizontal padding for better mobile spacing */
+    background-color: transparent;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    justify-content: space-between;
+}
+
+.emi-header-left {
+    display: flex;
+    align-items: center;
+}
+
+.emi-back-button {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    font-size: 18px; /* Slightly adjusted size */
+    width: 32px; /* Adjusted size */
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 10px; /* Reduced margin */
+}
+
+.emi-close-button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 5px;
+    line-height: 1;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+}
+
+.emi-close-button:hover {
+    opacity: 1;
+}
+
+.emi-header-title {
+    font-size: 18px; /* Consistent font size */
+    font-weight: 500;
+    margin: 0;
+}
+
+/* =================================================== */
+/* 3. Search Bar */
+/* =================================================== */
+.emi-search-container {
+    display: flex;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    margin: 20px 15px; /* Consistent padding/margin */
+    padding: 10px 12px; /* Increased padding for easy tapping on mobile */
+}
+
+.emi-search-icon {
+    color: white;
+    font-size: 18px; 
+    margin-right: 10px;
+}
+
+.emi-search-input {
+    flex-grow: 1;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 16px; 
+    padding: 0;
+    /* Ensure input is fully clickable */
+    -webkit-tap-highlight-color: transparent; 
+}
+
+.emi-search-input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* =================================================== */
+/* 4. No Data Found Illustration (Responsive Sizing) */
+/* =================================================== */
+.emi-no-data-main {
+    flex-grow: 1; 
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; 
+    padding-top: 10vh; /* Responsive padding from the top */
+}
+
+.emi-no-data-illustration {
+    /* Main white circle - Use responsive size based on viewport width */
+    width: 45vw; 
+    height: 45vw;
+    max-width: 200px; /* Limit max size on huge screens */
+    max-height: 200px;
+    
+    background-color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.emi-user-icon {
+    /* User icon - Use a percentage of the circle size */
+    font-size: 40vw; 
+    max-font-size: 80px; 
+    color: #333; 
+    /* The large font-size property is not supported, so we rely on the max-font-size and adjust with media queries if needed */
+    font-size: 80px; /* Default large size */
+}
+
+@media (max-width: 400px) {
+    .emi-user-icon {
+        font-size: 60px; /* Smaller icon on very small phones */
+    }
+}
+
+/* The red 'No Data Found' speech bubble */
+.emi-speech-bubble {
+    position: absolute;
+    top: -20px; 
+    background-color: #e74c3c; 
+    color: white;
+    padding: 5px 15px;
+    border-radius: 15px;
+    font-size: 14px;
+    font-weight: bold;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.emi-speech-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 8px solid #e74c3c; 
+}
+
+
+
+
+
+/* ===================================================================================================== */
+
+
+
+
+        /* --- Summary Button Styles (Vertical Tab on the Right) --- */ 
+        .summary-button-container { 
+            position: fixed; 
+            right: 0; 
+            top: 50%; 
+            transform: translateY(-50%); 
+            z-index: 100; 
+        } 
+
+        .summary-toggle-button { 
+            background-color: #ffcc00;  
+            color: #000; 
+            font-size: 20px; 
+            font-weight: bold; 
+            border: none; 
+            cursor: pointer; 
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); 
+            border-top-left-radius: 30px; 
+            border-bottom-left-radius: 30px; 
+            border-top-right-radius: 5px; 
+            border-bottom-right-radius: 5px; 
+            writing-mode: vertical-rl; 
+            text-orientation: upright; 
+            padding: 30px 10px; 
+            margin-right: -5px; 
+            transition: background-color 0.2s; 
+        } 
+
+        .summary-toggle-button:hover { 
+            background-color: #ffe066; 
+        } 
+
+        /* --- Summary Panel Styles --- */ 
+        .summary-panel { 
+            position: fixed; 
+            top: 35%; 
+            right: 0; 
+            width: 90vw;  
+            max-width: 1200px; 
+            height: 30%; 
+            background-color: #1a2c42;  
+            /* box-shadow: -5px 0 15px rgba(0, 0, 0, 0.5);  */
+            z-index: 90; 
+            transition: transform 0.4s ease-out; 
+            overflow-y: auto;  
+          border-bottom-left-radius: 40px;
+                    border-top-left-radius: 40px;
+
+        } 
+
+        .summary-panel-closed { 
+            transform: translateX(100%); 
+        } 
+
+        .summary-panel-open { 
+            transform: translateX(0); 
+        } 
+
+        .summary-panel-content { 
+            padding: 20px; 
+        } 
+
+        .summary-header-label { 
+            background-color: #ffcc00; 
+            color: #000; 
+            font-size: 20px; 
+            font-weight: bold; 
+            padding: 15px; 
+            margin: -20px -20px 20px -20px; 
+            text-align: center; 
+            border-bottom: 3px solid #0d1a2d; 
+            writing-mode: horizontal-tb; 
+        } 
+
+        /* ======================================= */
+        /* --- SLIDER / Horizontal Scroll Setup --- */ 
+        /* ======================================= */
+        .summary-data-blocks-container { 
+            display: flex;  
+            flex-direction: row;  
+            gap: 15px;  
+            padding: 20px 0;  
+            
+            /* मुख्य: स्लाइडिंग चालू रखें, स्क्रोलबार दिखाई नहीं देगा */
+            overflow-x: auto; 
+            overflow-y: hidden; 
+            flex-wrap: nowrap; 
+
+            /* Webkit Browsers (Chrome, Safari) के लिए स्क्रोलबार छिपाना */ 
+            -ms-overflow-style: none; /* IE and Edge */
+            scrollbar-width: none; /* Firefox */
+        } 
+        
+        .summary-data-blocks-container::-webkit-scrollbar {
+            display: none; /* Webkit के लिए स्क्रोलबार छिपाना */
+        }
+
+        /* Individual Data Block Style */ 
+        .summary-data-block { 
+            background-color: #273e5a; 
+            /* padding: 5px;   */
+            border-radius: 10px; 
+            text-align: center; 
+            border: 1px solid #ffcc00; 
+            /* box-shadow: 0 0 15px rgba(255, 204, 0, 0.3);  */
+            
+            /* सिकुड़ने से रोकें और निश्चित चौड़ाई */
+            flex-shrink: 0; 
+            width: 150px; 
+            height: 150px;
+            position: relative; 
+            overflow: hidden; 
+        } 
+        /* ... (बाकी के styles) ... */ 
+
+        .summary-data-block::before { 
+            content: ''; 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            right: 0; 
+            bottom: 0; 
+            box-shadow: inset 0 0 10px rgba(255, 204, 0, 0.1);  
+            border-radius: 10px; 
+            z-index: 1; 
+        } 
+
+        .summary-icon-wrapper { 
+            width: 70px; 
+            height: 70px; 
+            background-color: #0d1a2d; 
+            border-radius: 50%; 
+            margin: 0 auto 15px auto; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            border: 3px solid #ffcc00; 
+            font-size: 30px;  
+            z-index: 2; 
+            margin-top: 10px;
+        } 
+
+        .summary-icon-wrapper::after { 
+            content: '💰'; 
+            color: #ffcc00; 
+            text-shadow: 0 0 10px #ffcc0044; 
+        } 
+
+        .summary-label { 
+            font-size: 12px; 
+            color: #ccc; 
+            /* margin-bottom: 5px;  */
+            font-weight: 300; 
+            margin-top: 5px;
+        } 
+
+        .summary-value { 
+            font-size: 20px; 
+            font-weight: bold; 
+            color: #ffcc00; 
+            text-shadow: 0 0 5px #ffcc0044; 
+        } 
+
+
+        /* ====================================================================================== */
+
+/* --- Modal Background and Layout --- */
+.advance-modal {
+    position: fixed;
+    z-index: 1000; /* High z-index to be on top of everything */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.7); /* Dark semi-transparent background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px; /* Padding for smaller screens */
+    box-sizing: border-box;
+}
+
+.advance-hidden {
+    display: none; /* Class to hide the modal initially */
+}
+
+/* --- Modal Content/Container --- */
+.advance-modal-content {
+   background-color: #1a1a2e;
+    padding: 20px;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 900px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    color: #ffffff;
+    min-width: 0;
+    height: 99%;}
+
+/* --- Modal Header --- */
+.advance-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    /* Optional: Add a subtle border or line under the header */
+    /* border-bottom: 1px solid #3c3c54; */
+    background-color: #1a1a2e;
+
+}
+
+.advance-modal-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #ffffff;
+    /* Allow title to wrap on very small screens */
+    word-break: break-word; 
+}
+
+/* --- Close Button --- */
+.advance-modal-close {
+    color: #aaaaaa;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.3s;
+    margin-left: 15px; /* Space from title */
+}
+
+.advance-modal-close:hover,
+.advance-modal-close:focus {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+/* --- Form Layout (Two Columns) --- */
+.advance-form-row {
+    display: flex;
+    gap: 20px; /* Space between the two columns */
+    margin-bottom: 15px;
+}
+
+.advance-form-group {
+    flex: 1; /* Each group takes half the space */
+    display: flex;
+    flex-direction: column;
+    min-width: 0; /* Fixes potential flexbox overflow issues */
+}
+
+.advance-label {
+    display: none; /* Labels are not visible in the image design */
+}
+
+/* --- Input Fields Styling (Unchanged for basic look) --- */
+.advance-input {
+    width: 100%;
+    padding: 10px 15px;
+    margin-top: 5px; 
+    border: none;
+    border-radius: 4px;
+    background-color: #3c3c54; 
+    color: #ffffff;
+    font-size: 1rem;
+    box-sizing: border-box; 
+    outline: none;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.advance-input::placeholder {
+    color: #999999;
+    opacity: 1; 
+}
+
+.advance-input:focus {
+    background-color: #4a4a6e;
+    box-shadow: 0 0 0 2px #4b7bec; 
+}
+
+/* --- Select Device Type (Full width as per image) --- */
+/* The .advance-input-full class is redundant as .advance-input is already 100% width, 
+   but we keep it for semantic clarity if needed later. */
+.advance-input-full {
+    background-color: #3c3c54; 
+}
+
+
+/* --- IMEI Field with Scan Button --- */
+.advance-input-with-button {
+    display: flex;
+    align-items: stretch; /* Make input and button the same height */
+    gap: 5px; /* Small space between input and button */
+}
+
+.advance-imei-input {
+    flex-grow: 1; /* Input takes up available space */
+    /* Override margin-top from .advance-input if needed, but it's usually fine */
+    margin-top: 0; 
+}
+
+.advance-scan-button {
+    padding: 10px 20px;
+    background-color: #2b2b40; /* Slightly different dark color for the button */
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: background-color 0.3s;
+    flex-shrink: 0; /* Prevent the button from shrinking too much */
+}
+
+.advance-scan-button:hover {
+    background-color: #3c3c54;
+}
+
+/* --- Footer (Terms and Submit) --- */
+.advance-footer-action {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 25px;
+}
+
+.advance-terms {
+    display: flex;
+    align-items: center;
+    color: #ffffff;
+    flex-shrink: 1; /* Allow it to shrink */
+    min-width: 0; /* Prevents overflow */
+}
+
+.advance-checkbox {
+    margin-right: 10px;
+}
+
+.advance-terms-label {
+    font-size: 0.9rem;
+    user-select: none;
+}
+
+/* --- Submit Button --- */
+.advance-submit-button {
+    padding: 10px 30px;
+    background-color: #4b7bec; /* Bright blue color */
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+    flex-shrink: 0; /* Keep the button from shrinking */
+}
+
+.advance-submit-button:hover {
+    background-color: #3a68da;
+}
+
+/* -------------------------------------- */
+/* --- Responsiveness: Mobile and Tablet --- */
+/* -------------------------------------- */
+
+@media (max-width: 768px) {
+    /* Main form rows stack vertically */
+    .advance-form-row {
+        flex-direction: column; /* Stack columns on smaller screens */
+        gap: 0; /* Remove gap when stacked */
+    }
+    
+    /* Ensure consistent spacing between stacked groups */
+    .advance-form-group {
+        margin-bottom: 15px;
+    }
+
+    /* Footer elements stack vertically */
+    .advance-footer-action {
+        flex-direction: column;
+        align-items: flex-start; /* Align elements to the left */
+        gap: 15px; /* Space between terms and button */
+        margin-top: 20px;
+    }
+
+    /* Make the submit button full width on small screens */
+    .advance-submit-button {
+        width: 100%;
+        text-align: center; /* Center text within the button */
+    }
+
+    /* Ensure terms & conditions doesn't get squished */
+    .advance-terms {
+        width: 100%;
+        /* If you want terms to be centered on a small screen: */
+        /* justify-content: center; */
+    }
+}
+
+/* --- Extra Responsiveness for very small phones (e.g., width < 400px) --- */
+@media (max-width: 450px) {
+    /* Add some margin to the modal content for very tight screens */
+    .advance-modal-content {
+        padding: 15px; /* Slightly less padding */
+        margin: 0 10px; /* Margin on the sides */
+    }
+
+    .advance-modal-title {
+        font-size: 1.3rem; /* Slightly smaller title */
+    }
+    
+    /* Adjust Scan button on tiny screens to use less horizontal space */
+    .advance-scan-button {
+        padding: 10px 15px;
+        font-size: 0.9rem;
+    }
+
+    /* Make the entire advance-input-with-button group stack on very small screens if necessary
+       (Optional, current flex behavior is usually fine, but this is a fallback) */
+    /* .advance-input-with-button {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .advance-scan-button {
+        width: 100%;
+    } */
+}
+
+
+
+/* ======================================================== */
+
+
+
+/* 1. Modal Overlay (The dimmed background) */
+.skg-modal-overlay {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 1000; /* Sit on top of everything */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgba(0,0,0,0.8); /* Black w/ opacity */
+}
+
+/* 2. Modal Content (The white/blue box) */
+.skg-modal-content {
+       background: #0d1a33;
+    /* margin: 10% auto; */
+    padding: 20px 0;
+    width: 90%;
+    max-width: 450px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    position: relative;
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin: auto;
+    margin-top: 30px;
+}
+
+/* 3. Modal Header */
+.skg-modal-header {
+    text-align: center;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+}
+
+.skg-header-text {
+    font-size: 1.1em;
+    font-weight: bold;
+    margin: 0;
+}
+
+.skg-close-btn {
+    color: #fff;
+    font-size: 28px;
+    font-weight: bold;
+    position: absolute;
+    top: 10px;
+    left: 15px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+/* 4. QR Code Container */
+.skg-qr-container {
+    padding: 20px;
+    text-align: center;
+}
+
+.skg-scan-instruction {
+    font-size: 0.9em;
+    color: #aaa;
+    margin-bottom: 25px;
+    line-height: 1.4;
+}
+
+/* 5. QR Code Box (The main white box area in the image) */
+.skg-qr-box {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+    display: inline-block;
+    width: 95%; /* Adjust as needed */
+    max-width: 300px; /* Max size for the QR section */
+}
+
+.skg-qr-instruction-top {
+    color: black;
+    font-size: 0.8em;
+    margin-bottom: 15px;
+    line-height: 1.3;
+}
+
+.skg-qr-code-placeholder {
+    /* Placeholder styles for the QR code image */
+    width: 100%;
+    height: 250px;
+    aspect-ratio: 1 / 1; /* Makes it a square */
+    background: #e3f2fd; /* Light blue background for placeholder */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+/* 6. Google Search Bar Style */
+.skg-google-style-search {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    padding: 5px 10px;
+    margin-top: 10px;
+    background-color: #f1f3f4; /* Light grey/white */
+}
+
+.skg-search-icon, .skg-mic-icon {
+    font-size: 1.1em;
+    color: #70757a; /* Grey color for icons */
+}
+
+.skg-search-text {
+    flex-grow: 1;
+    text-align: left;
+    margin: 0 8px;
+    font-size: 0.8em;
+    color: #70757a;
+}
+
+.skg-mic-icon {
+    /* The microphone icon is circled in your image, if you want to emphasize it */
+    color: #4285f4; /* Blue color */
+    font-weight: bold;
+}
+
+/* 7. Share Button */
+.skg-share-button-wrapper {
+    padding: 0 20px 20px;
+    text-align: center;
+}
+
+.skg-share-button {
+    width: 100%;
+    padding: 15px 20px;
+    border: none;
+    border-radius: 30px;
+    font-size: 1em;
+    font-weight: bold;
+    color: white;
+    /* Gradient color matching the image */
+    background: linear-gradient(90deg, #007bff, #00bfff);
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 123, 255, 0.4);
+    transition: background 0.3s;
+}
+
+.skg-share-button:hover {
+    background: linear-gradient(90deg, #00bfff, #007bff);
+}
+
+
+
+/* ================================================================================================== */
+
+
+
+/* --- 1. Base Styles (Full Screen on Mobile) --- */
+.business-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Use the main app background as the overlay */
+    background-color: #0d1222; 
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0; 
+    box-sizing: border-box;
+    overflow-y: auto; 
+}
+
+.business-modal-content {
+    /* Full screen on mobile */
+    width: 100%; 
+    max-width: 500px;
+    height: 100vh;
+    position: relative; 
+    
+    /* Background to match your image */
+    background-color: #0d1222; 
+    background-image: radial-gradient(circle at 50% 10%, #152445 0%, #0d1222 70%);
+    
+    color: #ffffff;
+    border-radius: 0;
+    padding: 20px;
+    box-shadow: none; 
+    box-sizing: border-box;
+}
+
+/* --- 2. Close Button Styling (Top Left for Mobile Back Button) --- */
+.business-close-btn {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 1.5em; 
+    cursor: pointer;
+    padding: 5px;
+    z-index: 10;
+}
+
+/* --- 3. Header and Title (Responsive Positioning) --- */
+.business-header {
+    display: flex;
+    justify-content: flex-end; /* Push 'Ask MIA' to the right */
+    align-items: center;
+    margin-bottom: 25px;
+    padding: 10px 0;
+}
+
+.business-title {
+    /* Centered on mobile */
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.4em;
+    font-weight: bold;
+    margin: 0;
+}
+
+.business-ask-mia-btn {
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: #ffffff;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    cursor: pointer;
+}
+
+/* --- 4. Metrics Grid (Responsive Layout) --- */
+.business-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px; 
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.business-icon-wrapper {
+    width: 50px; 
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 5px auto;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.business-icon-wrapper i {
+    font-size: 1.3em;
+    color: #ffffff;
+}
+
+.business-card-label {
+    font-size: 0.7em; 
+    margin: 0;
+    opacity: 0.8;
+}
+
+/* Icon Background Colors */
+.business-total-loan-bg { background: linear-gradient(135deg, #1e3a8a, #3b82f6); }
+.business-total-recovery-bg { background: linear-gradient(135deg, #1e3a8a, #3b82f6); }
+.business-pending-bg { background: linear-gradient(135deg, #059669, #10b981); }
+.business-risky-bg { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
+
+/* --- 5. Amounts, Dates, and Button --- */
+.business-main-amounts {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 10px 0;
+}
+
+.business-amount-value {
+    font-size: 1.6em;
+    font-weight: bold;
+    margin: 0;
+}
+
+.business-date-range {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.business-date-input {
+    flex-grow: 1;
+    background-color: #1a3672;
+    color: #ffffff;
+    border: none;
+    padding: 10px 5px;
+    border-radius: 8px;
+    font-size: 0.9em;
+    cursor: pointer;
+}
+
+.business-todays-metrics {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 40px;
+    padding: 0 10px;
+    font-size: 0.9em;
+}
+
+.business-return-btn {
+    width: 80%;
+    display: block;
+    margin: 0 auto;
+    background: #1a3672;
+    color: #ffffff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+}
+
+/* --- 6. Media Query for Larger Screens (Tablet/Desktop) --- */
+@media (min-width: 600px) {
+    .business-modal-overlay {
+        /* On larger screens, revert to a traditional modal overlay */
+        background-color: rgba(0, 0, 0, 0.85); 
+        align-items: center; /* Center the modal vertically */
+        padding: 20px;
+    }
+    
+    .business-modal-content {
+        /* Revert to modal box style */
+        height: auto;
+        border-radius: 10px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+        padding: 30px;
+    }
+    
+    /* Change the close button to the top-right 'X' */
+    .business-close-btn {
+        top: 10px;
+        right: 10px;
+        left: auto;
+        font-size: 1.2em;
+    }
+    .business-close-btn i:before {
+        content: "\f00d"; /* Font Awesome code for 'times' or 'X' */
+    }
+    
+    /* Revert title positioning */
+    .business-title {
+        position: static;
+        transform: none;
+        font-size: 1.6em;
+    }
+    
+    .business-header {
+        justify-content: space-between;
+        padding: 0;
+    }
+    
+    .business-metrics-grid {
+        gap: 15px;
+    }
+}
+/* ===================================================================================================== */
+
+
+.invoice-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+
+    /* Centering the content */
+    display: flex; /* Kept flex for centering, but the rule below will hide it */
+    align-items: center;
+    justify-content: center;
+}
+
+/* 1. FIX: Initially hide the overlay (This is the rule that was added/moved) */
+/* The element is hidden by default and only appears when 'invoice-is-open' is applied. */
+.invoice-modal-overlay:not(.invoice-is-open) {
+    display: none;
+}
+
+/* When the popup is open */
+.invoice-modal-overlay.invoice-is-open {
+    /* Removed display: flex; as it's already in .invoice-modal-overlay */
+}
+
+/* 2. Modal Content (The centered popup box - Height Reduced) */
+.invoice-modal-content {
+    width: 90%;
+    max-width: 500px;
+    height: 60%; /* REDUCED HEIGHT */
+    max-height: 500px;
+
+    background-color: #0b1a2d; /* Dark background matching the image */
+    padding-top: 50px; /* Space for the header */
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    position: relative; /* Crucial for positioning the Close button and Header */
+}
+
+/* 3. NEW: Close Button Styling (Top Right Corner) */
+.invoice-close-btn {
+    position: absolute;
+    top: 10px; /* Positioned slightly outside the box */
+    right: 15px;
+    background-color: white;
+    color: #0b1a2d;
+    border: none;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1002;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+}
+
+/* 4. Header Bar (Top navigation bar) */
+.invoice-header-bar {
+    position: absolute; /* Relative to modal-content */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50px;
+    background-color: #0b1a2d;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+    z-index: 1001;
+}
+
+/* Back Button Styling */
+.invoice-header-back-btn {
+    background-color: #1a324a;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+/* Header Title Styling */
+.invoice-header-title {
+    color: white;
+    font-size: 18px;
+    font-weight: 500;
+    margin: 0;
+    flex-grow: 1;
+    text-align: left;
+    margin-left: 10px;
+}
+
+/* Add New Button Styling */
+.invoice-header-add-btn {
+    background: linear-gradient(to right, #007bff, #00c9ff);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+/* 5. Invoice List Container */
+.invoice-list-container {
+    overflow-y: auto; /* Makes the list scrollable within the fixed height */
+    height: 100%;
+    padding: 10px;
+    padding-top: 0;
+}
+
+/* 6. Individual Invoice Item Card */
+.invoice-list-item {
+    background-color: #1a324a;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Invoice Details */
+.invoice-item-left {
+    color: #c0c0c0;
+    font-size: 14px;
+}
+
+.invoice-item-detail {
+    margin: 0;
+    line-height: 1.5;
+}
+
+.invoice-item-value {
+    color: white;
+    font-weight: 600;
+}
+
+/* Invoice Amount */
+.invoice-item-right {
+    text-align: right;
+    margin-left: 10px;
+}
+
+.invoice-item-amount {
+    color: #c0c0c0;
+    font-size: 14px;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.invoice-amount-value {
+    color: #66ccff;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+/* ================================================================================ */
+
+
+
+
+
+
+
+
+/* ------------------ MPIN POPUP STYLES ------------------ */
+
+/* पॉपअप ओवरले - पूरे स्क्रीन को कवर करता है */
+.mpin-popup-overlay {
+    /* डिफ़ॉल्ट रूप से छुपा हुआ */
+    display: none; 
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8); /* डार्क ट्रांसपेरेंट बैकग्राउंड */
+    z-index: 1000;
+    backdrop-filter: blur(3px); /* हल्का ब्लर इफ़ेक्ट */
+}
+
+/* पॉपअप कंटेंट - मेन बॉक्स */
+.mpin-popup-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 400px;
+    padding: 20px 20px 40px 20px;
+    /* इमेज में जैसे ग्रेडिएंट दिख रहा है, वैसा बैकग्राउंड */
+    background: linear-gradient(180deg, #1d2b53 0%, #111a37 100%);
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+
+/* हेडर में लॉक आइकॉन */
+.mpin-lock-icon {
+    font-size: 50px;
+    color: white;
+    background: #182245; /* आइकॉन के पीछे का डार्क बैकग्राउंड */
+    border-radius: 50%;
+    padding: 15px;
+    margin-top: -80px; /* कंटेंट से ऊपर उठाना */
+    margin-bottom: 20px;
+    display: inline-block;
+    border: 4px solid #10162a; /* हल्की सी आउटलाइन */
+    box-shadow: 0 0 15px rgba(50, 100, 255, 0.3);
+}
+
+/* टाइटल */
+.mpin-popup-title {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+/* इनपुट ग्रुप (MPIN, बटन) */
+.mpin-input-group {
+    position: relative;
+    margin-bottom: 20px;
+    background-color: #182245; /* इनपुट का डार्क बैकग्राउंड */
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+}
+
+/* इनपुट फ़ील्ड */
+.mpin-input-field {
+    width: 100%;
+    padding: 15px 10px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* इनपुट फ़ील्ड पर होवर/फोकस इफ़ेक्ट */
+.mpin-input-group:focus-within {
+    box-shadow: 0 0 0 2px #4a90e2;
+}
+
+/* इनपुट फ़ील्ड के अंदर प्लेसहोल्डर स्टाइल */
+.mpin-input-field::placeholder {
+    color: #a0a8b9;
+}
+
+/* पासवर्ड दिखाने/छिपाने वाला आइकॉन */
+.mpin-toggle-password {
+    color: #a0a8b9;
+    cursor: pointer;
+    padding: 10px;
+    font-size: 18px;
+}
+
+/* सबमिट बटन */
+.mpin-submit-btn {
+    width: 100%;
+    padding: 15px;
+    /* बटन का नीला ग्रेडिएंट */
+    background: linear-gradient(90deg, #5c97e5 0%, #4a90e2 100%);
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin-top: 20px;
+    box-shadow: 0 5px 15px rgba(74, 144, 226, 0.5);
+    transition: background 0.3s ease;
+}
+
+.mpin-submit-btn:hover {
+    background: linear-gradient(90deg, #4a90e2 0%, #3a7bd2 100%);
+}
+
+
+
+
+
+/* ================================================================================================================== */
+
+ /*
+        /* New button to open the popup */
+        .open-popup-btn {
+            padding: 15px 30px;
+            background-color: #2196f3;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(33, 150, 243, 0.4);
+        }
+
+        .open-popup-btn:hover {
+            background-color: #1976d2;
+        }
+
+        /* --- Pop-up Overlay and Positioning --- */
+        .submit-popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: none; /* Hidden by default */
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 10px; /* Reduced padding for smaller screens */
+        }
+
+        .submit-popup-overlay.active {
+            display: flex; /* Shows when 'active' class is added */
+        }
+
+        /* Pop-up Content Container - Not Full Width */
+        .submit-popup-content {
+            background-color: #1a1a1a;
+            color: #ffffff;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 450px; /* Max width for desktop/tablet */
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.7);
+            max-height: 95vh; /* Limit height */
+            overflow-y: scroll; /* Enable scrolling if content exceeds height */
+            /* Hide Scrollbar CSS (as requested) */
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+
+        /* Hide scrollbar for WebKit browsers (Chrome, Safari) */
+        .submit-popup-content::-webkit-scrollbar {
+            display: none;
+            width: 0;
+            height: 0;
+        }
+
+        /* --- Header Styling (Top Blue Bar) --- */
+        .submit-popup-header {
+            display: flex;
+            align-items: center;
+            background-color: #0d47a1;
+            color: white;
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            gap: 15px;
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+        }
+
+        .submit-back-btn {
+            cursor: pointer;
+            font-size: 1.5rem;
+            padding: 5px 10px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            line-height: 1;
+            transition: background-color 0.2s;
+        }
+
+        .submit-back-btn:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .submit-popup-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        /* --- Customer Info Section --- */
+        .submit-customer-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding: 15px 20px 10px;
+            border-bottom: 1px solid #333333;
+        }
+
+        .submit-photo-circle {
+            width: 80px;
+            height: 80px;
+            background-color: #333333;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 5px;
+            overflow: hidden;
+            border: 3px solid #0d47a1;
+        }
+
+        .submit-camera-icon i {
+            font-size: 30px;
+            color: #ffffff;
+        }
+
+        .submit-qr-code i {
+            font-size: 30px;
+            color: #2196f3;
+            padding: 10px;
+            background-color: #333333;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .submit-qr-code i:hover {
+            background-color: #444444;
+        }
+
+
+        /* --- Form and Input Styling for Two-Per-Row --- */
+        .submit-emi-form {
+            padding: 20px;
+        }
+
+        /* Flex container for inputs in one row (Desktop/Tablet) */
+        .submit-input-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .submit-input-group {
+            /* Desktop default: two-per-row */
+            flex: 1 1 50%; 
+            margin-bottom: 0;
+        }
+
+        /* For single inputs (like Interest Rate or Date) to take full width */
+        .submit-input-row .full-width-input {
+            flex: 1 1 100%;
+        }
+
+        .submit-label {
+            display: block;
+            font-size: 0.9rem;
+            color: #cccccc;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .submit-input-field {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #333333;
+            border-radius: 6px;
+            background-color: #222222;
+            color: white;
+            font-size: 1rem;
+            box-sizing: border-box;
+            transition: border-color 0.2s;
+        }
+
+        .submit-input-field:focus {
+            outline: none;
+            border-color: #2196f3;
+            background-color: #2a2a2a;
+        }
+
+        .submit-input-field::placeholder {
+            color: #999999;
+        }
+
+        /* Date Input Styling */
+        input[type="date"] {
+            -webkit-appearance: none;
+            appearance: none;
+            cursor: pointer;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="%23FFFFFF"><path d="M20 3h-1V1h-2v2H7V1H5v2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 18H4V8h16v13z"/></svg>');
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            background-size: 20px;
+            padding-right: 40px; /* Make space for the icon */
+        }
+
+
+        /* --- Customer Sign Upload Box Styling --- */
+        .submit-sign-upload-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 120px;
+            border: 2px dashed #0d47a1;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s;
+            background-color: #222222;
+        }
+        
+        .submit-sign-upload-box:hover {
+            background-color: #2a2a2a;
+            border-color: #2196f3;
+        }
+
+        .submit-upload-icon {
+            font-size: 40px;
+            color: #2196f3;
+            margin-bottom: 5px;
+        }
+
+        .submit-upload-text {
+            font-size: 0.85rem;
+            color: #cccccc;
+        }
+
+        /* --- Submit Button --- */
+        .submit-final-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            background-color: #0d47a1; /* Darker blue for submission */
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            box-shadow: 0 4px 10px rgba(13, 71, 161, 0.5);
+        }
+
+        .submit-final-btn:hover {
+            background-color: #0b3a88;
+            transform: translateY(-1px);
+        }
+
+        /* --- Material Icons/Font Awesome Styling --- */
+        .submit-user-icon, .submit-qr-code i, .submit-upload-icon {
+            /* General styling for icons */
+        }
+        
+        /* ---------------------------------------------------- */
+        /* RESPONSIVENESS: Mobile First Adjustments (max-width 600px) */
+        /* ---------------------------------------------------- */
+
+        @media (max-width: 600px) {
+            /* Make inputs stack vertically on mobile */
+            .submit-input-row {
+                flex-direction: column;
+                gap: 0; /* Remove gap when stacking */
+            }
+
+            .submit-input-group {
+                /* When stacking, add vertical margin back to groups */
+                margin-bottom: 15px;
+                flex: 1 1 100%;
+            }
+
+            .submit-popup-content {
+                max-width: 95vw;
+                border-radius: 0; /* Optional: Make it full width/height on small phones */
+            }
+
+            .submit-popup-overlay.active {
+                /* Use this to ensure full screen coverage on mobile */
+                align-items: flex-start;
+            }
+        }
+
+
+        /* ============================================================================ */
+
+
+
+        
+
+/* Utility class to hide the popup */
+.upload-hidden {
+    display: none !important;
+}
+
+/* Hide the actual file input element */
+.upload-hidden-file {
+    opacity: 0;
+    position: absolute;
+    z-index: -1;
+    width: 0.1px;
+    height: 0.1px;
+}
+
+/* --- Overlay and Modal Styling (Responsive) --- */
+
+.upload-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px 0;
+}
+
+.upload-modal {
+    background-color: #0b1a2e; 
+    color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    width: 95%; 
+    max-width: 500px; 
+    margin: auto;
+}
+
+.upload-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background-color: #0d2543;
+}
+
+.upload-close-btn {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1.8em;
+    cursor: pointer;
+}
+
+.upload-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* --- Document Section Styling --- */
+
+.upload-document-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.upload-document-card {
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 15px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    color: #333;
+    height: 120px; 
+    box-sizing: border-box;
+}
+
+/* Aadhaar Card specific styling */
+.upload-aadhaar-card {
+    border-top: 5px solid #ff7f00; /* Orange line */
+}
+.upload-aadhaar-card .upload-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+.upload-aadhaar-card .upload-card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 15px;
+}
+.upload-placeholder-text {
+    font-size: 0.7em;
+    color: #999;
+    margin: 0;
+}
+.upload-placeholder-number {
+    font-size: 1em;
+    font-weight: bold;
+    color: #000;
+    margin: 5px 0 0 0;
+}
+/* Placeholder for Uploaded Image/Preview */
+.upload-uploaded-preview {
+    width: 40px;
+    height: 40px;
+    background-color: #e0e0e0;
+    border: 1px dashed #999;
+    border-radius: 3px;
+}
+
+/* PAN Card specific styling */
+.upload-pan-card {
+    height: 150px;
+    border-top: none;
+    border-left: 5px solid #8e44ad; 
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.upload-pan-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    font-size: 0.7em;
+    font-weight: bold;
+}
+.upload-pan-photo-preview {
+    width: 35px;
+    height: 45px;
+    background-color: #e0e0e0;
+    border: 1px dashed #999;
+}
+.upload-pan-details p {
+    font-size: 0.8em;
+    color: #555;
+    margin-top: 5px;
+}
+.upload-pan-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+.upload-pan-footer p {
+    font-style: italic;
+    font-size: 0.7em;
+    color: #777;
+    border-top: 1px dotted #ccc;
+    padding-top: 5px;
+}
+
+
+/* --- Button/Label Styling --- */
+
+/* Style the LABEL to look like a button */
+.upload-select-btn {
+    width: 100%;
+    max-width: 400px;
+    padding: 10px;
+    background-color: #3498db; /* Blue button */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    text-align: center;
+    display: block; /* Make the label full width */
+    transition: background-color 0.3s;
+}
+
+.upload-select-btn:hover {
+    background-color: #2980b9;
+}
+
+.upload-submit-final-btn {
+    padding: 15px 30px;
+    background-color: #27ae60; 
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    display: block;
+    margin: 20px auto;
+}
+
+/* Footer (Action buttons inside modal) */
+.upload-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding: 15px 20px;
+    border-top: 1px solid #1a314d;
+}
+.upload-action-btn {
+    padding: 8px 15px;
+    background-color: #f39c12; 
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Media Query for Mobile Responsiveness */
+@media (max-width: 500px) {
+    .upload-modal {
+        width: 100%;
+        height: 100%;
+        border-radius: 0;
+        overflow-y: auto;
+    }
+    
+    .upload-overlay {
+        padding: 0;
+        align-items: flex-start;
+    }
+
+    .upload-document-card, .upload-select-btn {
+        max-width: none;
+    }
+}
+
+
+
+
+
+
+
+
+
+.upload-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85); 
+    display: flex;
+    justify-content: center;
+    /* Changed align-items to flex-start so content starts at the top, allowing scroll */
+    align-items: flex-start; 
+    z-index: 1000;
+    /* The overlay should handle scrolling if the modal exceeds screen height */
+    overflow-y: auto; 
+    padding: 20px 0; 
+}
+
+.upload-modal {
+    background-color: #0b1a2e; 
+    color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    width: 95%; 
+    max-width: 500px; 
+    margin: 20px auto; /* Added margin to keep it slightly off the top and bottom */
+    /* Removed fixed height and overflow-y from here, letting the overlay manage scroll */
+}
+
+/* Media Query for Mobile Responsiveness */
+@media (max-width: 500px) {
+    .upload-modal {
+        width: 100%;
+        /* Setting max-height to 100% of viewport minus a small buffer */
+        max-height: calc(100vh - 0px); 
+        border-radius: 0;
+        margin: 0; /* Remove margin on small screen for full bleed */
+    }
+    
+    .upload-overlay {
+        padding: 0;
+        align-items: flex-start;
+    }
+    /* Important: We keep overflow-y: auto on the .upload-overlay */
+}
+
+/* ========================================================================================== */
+
+/*
+===========================================
+1. Modal Container (Full Screen Overlay)
+   - 'vh' और 'vw' का उपयोग करके Full Screen कवरेज सुनिश्चित करें
+   - Flexbox केंद्रण (centering) हर स्क्रीन पर काम करता है
+===========================================
+*/
+.bulkModalContainer {
+    display: none; /* JavaScript द्वारा 'flex' पर टॉगल होगा */
+    position: fixed; 
+    z-index: 1000; 
+    left: 0;
+    top: 0;
+    width: 100%; /* Viewport Width */
+    height: 100vh; /* Viewport Height */
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.7); 
+    
+    /* MODAL को केंद्र में लाने के लिए Flexbox */
+    justify-content: center;
+    align-items: center;
+    padding: 10px; /* छोटे स्क्रीन पर किनारों से थोड़ा padding */
+       
+}
+
+/*
+===========================================
+2. Modal Content (The Actual Popup Box)
+   - 'max-width' और 'width' को प्रतिशत और 'rem' में रखें
+   - 'max-height' को 'vh' में रखें
+===========================================
+*/
+.bulkModalContent {
+    background: #001f3f; 
+    margin: 0;
+    width: 100%; 
+    max-width: 450px; /* अधिकतम चौड़ाई (desktop/tablet) */
+    height: 90vh; 
+    max-height: 800px; 
+    border-radius: 12px; 
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.4); /* 'px' की जगह 'rem' */
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    box-sizing: border-box;
+    overflow: hidden; 
+}
+
+/* 3. Close Button (NEW) */
+.bulkCloseButton {
+    color: white;
+    font-size: 2rem; /* थोड़ा बड़ा, ताकि touch पर आसान हो */
+    font-weight: 200;
+    cursor: pointer;
+    position: absolute; 
+    right: 0.8rem; /* 'px' की जगह 'rem' */
+    top: 0.5rem; /* 'px' की जगह 'rem' */
+    opacity: 1; 
+    line-height: 1;
+    padding: 0.5rem;
+    transition: color 0.3s;
+}
+
+.bulkCloseButton:hover,
+.bulkCloseButton:focus {
+    color: #ff5555;
+    text-decoration: none;
+}
+
+/* ------------------------------------------- */
+/* -------- HEADER AND SEARCH STYLES -------- */
+/* ------------------------------------------- */
+
+.bulkModalHeader {
+    background-color: #001f3f; 
+    color: white;
+    padding: 1rem 1rem; /* 'px' की जगह 'rem' */
+    display: flex;
+    align-items: center;
+    position: relative;
+    border-top-left-radius: 12px; 
+    border-top-right-radius: 12px;
+}
+
+.bulkModalTitle {
+    font-size: 1.25rem;
+    font-weight: 500;
+    margin: 0 auto; 
+    /* 'max-width' लागू करें ताकि Close Button को जगह मिल सके */
+    max-width: calc(100% - 3rem); 
+    white-space: nowrap; /* शीर्षक को एक ही लाइन में रखें */
+    overflow: hidden;
+    text-overflow: ellipsis; /* लंबी शीर्षक के लिए '...' */
+}
+
+.bulkSearchWrapper {
+    display: flex;
+    align-items: center;
+    background-color: #002b5c; 
+    border-radius: 8px;
+    margin: 0.8rem 1rem; /* 'px' की जगह 'rem' */
+    padding: 0.3rem 0.6rem; /* 'px' की जगह 'rem' */
+}
+
+.bulkSearchInput {
+    flex-grow: 1;
+    border: none;
+    background: transparent;
+    color: #bbb;
+    padding: 0.5rem;
+    font-size: 1rem;
+    outline: none;
+}
+
+.bulkSearchInput::placeholder {
+    color: #6699ff;
+}
+
+.bulkSearchIcon {
+    background: none;
+    border: none;
+    color: #6699ff;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0.5rem;
+}
+
+/* ------------------------------------------- */
+/* -------- RESULTS AND FILTER STYLES -------- */
+/* ------------------------------------------- */
+
+.bulkResultsInfo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 1rem; /* 'px' की जगह 'rem' */
+    color: #aaa;
+}
+
+.bulkTotalResults {
+    font-size: 0.9rem;
+    font-weight: 300;
+    margin: 0;
+}
+
+.bulkFilterButton {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+
+/* ------------------------------------------- */
+/* -------- CUSTOMER LIST STYLES -------- */
+/* ------------------------------------------- */
+
+.bulkCustomerList {
+    flex-grow: 1;
+    overflow-y: auto; 
+    padding: 0 1rem 1rem; /* 'px' की जगह 'rem' */
+}
+
+.bulkCustomerItem {
+    background-color: rgba(0, 0, 0, 0.4); 
+    border-radius: 12px;
+    padding: 0.8rem 1rem; /* 'px' की जगह 'rem' */
+    margin-bottom: 1rem; /* 'px' की जगह 'rem' */
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.5); /* 'px' की जगह 'rem' */
+    border: 1px solid #1a3a60; 
+}
+
+.bulkItemHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.6rem; /* 'px' की जगह 'rem' */
+    flex-wrap: wrap; /* छोटे स्क्रीन के लिए */
+}
+
+.bulkDate {
+    color: #999;
+    font-size: 0.8rem;
+    flex-grow: 1;
+    min-width: 50%; /* छोटे स्क्रीन पर Status Button को जगह देने के लिए */
+}
+
+.bulkStatusButton {
+    padding: 0.25rem 0.5rem; /* 'px' की जगह 'rem' */
+    border-radius: 15px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    border: none;
+    margin-right: 0.6rem; /* 'px' की जगह 'rem' */
+    white-space: nowrap; /* बटन टेक्स्ट को एक ही लाइन में रखें */
+    order: 2; /* Header में इसे दाईं ओर ले जाने के लिए */
+}
+
+.bulkUnlocked {
+    background-color: #38c172; 
+    color: white;
+}
+
+.bulkCheckbox {
+    width: 20px;
+    height: 20px;
+    margin-left: 0.6rem; /* 'px' की जगह 'rem' */
+    cursor: pointer;
+}
+
+.bulkArrow {
+    color: white;
+    font-size: 1.2rem;
+    margin-left: 0.6rem; /* 'px' की जगह 'rem' */
+    font-weight: bold;
+    opacity: 0.8;
+}
+
+.bulkDetailLine {
+    display: flex;
+    align-items: center;
+    color: white;
+    font-size: 0.9rem;
+    margin: 0.3rem 0; /* 'px' की जगह 'rem' */
+    font-weight: 500;
+}
+
+.bulkIDLine {
+    color: #79a6d9; 
+    font-weight: 400;
+    font-size: 0.85rem;
+}
+
+.bulkIcon {
+    width: 20px; 
+    text-align: center;
+    margin-right: 0.6rem; /* 'px' की जगह 'rem' */
+    color: #79a6d9; 
+}
+
+.bulkDetailLine:first-child .bulkIcon {
+    color: #ffcc00; 
+}
+
+/* ===========================================
+4. Media Query for Small Screens (e.g., Mobile Phones)
+   - छोटे स्क्रीन पर चीज़ों को थोड़ा कम करने के लिए
+===========================================
+*//*
+   यह Media Query उन सभी डिवाइसों पर लागू होगी
+   जिनकी स्क्रीन की चौड़ाई 400 पिक्सल (min-width) से अधिक है
+   और 600 पिक्सल (max-width) से कम या उसके बराबर है।
+*/
+@media (min-width: 400px) and (max-width: 600px) {
+    
+    /* यहां वह CSS कोड लिखें जो आप विशेष रूप से 
+       600px से 400px के बीच की स्क्रीन के लिए चाहते हैं।
+    */
+    
+    .bulkModalContent {
+        width: 85%; /* इस रेंज में modal की चौड़ाई 85% कर दी */
+        max-height: 100vh; /* ऊंचाई को थोड़ा कम कर दिया */
+    }
+
+    .bulkModalTitle {
+        font-size: 1.15rem; /* शीर्षक (Title) का फॉन्ट साइज़ */
+    }
+    
+    .bulkSearchInput {
+        padding: 0.6rem;
+    }
+    
+    .bulkCustomerItem {
+        padding: 0.7rem 0.8rem; /* लिस्ट आइटम की पैडिंग कम की */
+    }
+    
+    .bulkDetailLine {
+        font-size: 0.85rem;
+    }
+    
+    /* आप अपनी ज़रूरत के हिसाब से और भी स्टाइल यहां जोड़ सकते हैं */
+}
+
+
+/* [============================================================================================== */
+/* 1. Modal Overlay (Dark, Full Screen) */
+.send-modal-overlay {
+    /* Initially hidden */
+    display: none; 
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Semi-transparent background */
+    background-color: rgba(0, 0, 0, 0.7); 
+    z-index: 1000; 
+    /* Center the modal content */
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+}
+
+/* 2. Modal Content (The container for the actual design) */
+.send-modal-content {
+    /* Set a max-width for the non-full-width requirement (e.g., 90% of screen, max 400px) */
+    width: 90%; 
+    max-width: 400px; /* Standard size for a centered mobile-style modal */
+    
+    /* Dark blue background matching the image */
+    background-color: #0d1e39; 
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    /* No padding here, as we want the header/title area to span edge-to-edge visually */
+    overflow: hidden; /* Important for border-radius */
+}
+
+/* 3. Inner Container for Padding/Flow */
+.send-modal-inner {
+    /* We can apply padding to sections inside this if needed, but we follow the image closely. */
+    padding-bottom: 20px; /* Space above the bottom button area */
+}
+
+
+/* 4. Header and Back Button */
+.send-header {
+    /* Use padding to create the space around the title and button */
+    padding: 15px 15px 15px 5px; 
+    display: flex;
+    align-items: center;
+    /* Ensure the header section maintains the dark background */
+    background-color: #0d1e39; 
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.send-back-button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    width: 40px; 
+    height: 40px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.1); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 10px;
+}
+
+.send-title-text {
+    color: white;
+    font-size: 20px;
+    font-weight: 500;
+    margin: 0;
+}
+
+/* 5. Subtitle */
+.send-subtitle {
+    color: #b0c4de;
+    padding: 0 20px;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+/* 6. Form and Input Fields */
+.send-advertisement-form {
+    padding: 0 20px;
+}
+
+.send-form-group {
+    margin-bottom: 20px;
+}
+
+.send-label {
+    display: block;
+    color: white;
+    font-size: 16px;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.send-input {
+    width: 100%;
+    padding: 12px;
+    background-color: #0b1a31; 
+    border: 1px solid #364f6b;
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+}
+
+.send-input::placeholder {
+    color: #6a82a8;
+}
+
+/* 7. Upload Area */
+.send-upload-group {
+    margin-bottom: 40px;
+}
+
+.send-file-size-info {
+    color: #b0c4de;
+    font-size: 12px;
+    margin-top: -5px;
+    margin-bottom: 15px;
+}
+
+.send-upload-box {
+    width: 100%;
+    /* Keep aspect ratio */
+    padding-top: 50%; 
+    position: relative;
+    background-color: #0b1a31; 
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.send-upload-label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.send-upload-icon {
+    font-size: 40px;
+    color: #6a82a8;
+}
+
+.send-hidden-input {
+    display: none;
+}
+
+/* 8. Submit Button */
+.send-submit-button {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(to right, #007bff, #00bfff); 
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    /* Move button styling to sit below the form elements, slightly separated */
+    margin-top: 20px;
+    margin-bottom: 15px; 
+    /* Important: This needs to be outside the inner padding section 
+       or its parent needs padding-bottom. I've adjusted the HTML slightly
+       to make the button part of the form, and applied the necessary
+       padding around the form content. */
+    
+    /* Adjusting to the form's padding */
+    width: calc(100% - 40px); /* 100% width minus 20px padding on each side */
+    margin-left: 20px;
+}
+
+
+/* =============================================================================================== */
+
+
+/* --- Popup Container Styles --- */
+.complaintModal {
+    /* Initially hidden */
+    display: none; 
+    position: fixed;
+    z-index: 1000; /* Ensure it's on top of everything */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    /* Dark overlay background - adjust opacity as needed */
+    background-color: rgba(0, 0, 0, 0.7); 
+    /* Ensures smooth animation for a later touch */
+    transition: opacity 0.3s ease;
+}
+
+/* Class to make the popup visible (toggled by JavaScript) */
+.complaintIsVisible {
+    display: flex; /* Use flex to easily center the content */
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- Modal Content Styles (The actual dark blue card) --- */
+.complaintModalContent {
+    /* The main content container with the dark background gradient from your image */
+    background: linear-gradient(180deg, #101c3f 0%, #08112b 100%);
+    border-radius: 15px;
+    width: 90%; /* Take up most of the screen width */
+    max-width: 450px; /* Set a max width for desktop/tablet */
+    /* Add a subtle dark blue border/shadow for depth */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5); 
+    color: white; /* Default text color */
+    padding-bottom: 30px; /* Space at the bottom above the device navigation bar */
+    height: 70%; /* Make the content fill the screen height on mobile */
+    max-height: 70%; 
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Header Styles (Top section with back button and title) --- */
+.complaintHeader {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    /* Simulate the background area of the header */
+    background: rgba(0, 0, 0, 0.1); 
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+}
+
+.complaintBackButton {
+    background: rgba(255, 255, 255, 0.1); /* Light circular background */
+    border: none;
+    color: white;
+    font-size: 24px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    line-height: 1;
+    padding-bottom: 2px; /* Small adjustment for center alignment */
+}
+
+.complaintTitle {
+    font-size: 18px;
+    font-weight: 500;
+    margin-left: 15px;
+    flex-grow: 1; /* Pushes the title to the right if more items were on the right */
+}
+
+/* --- Feedback Area Styles --- */
+.complaintFeedbackArea {
+    padding: 20px;
+    flex-grow: 1; /* Allows the area to take up remaining space */
+    display: flex;
+    flex-direction: column;
+}
+
+.complaintInputLabel {
+    font-size: 14px;
+    color: #c0c0c0; /* Lighter color for the label text */
+    margin-bottom: 8px;
+}
+
+.complaintFeedbackInput {
+    background-color: #17244a; /* Darker blue inside the box */
+    color: white;
+    border: 1px solid #334d7f; /* Subtle border for the box */
+    border-radius: 10px;
+    padding: 15px;
+    font-size: 16px;
+    min-height: 150px; /* Set a minimum height for the text area */
+    resize: none; /* Prevent user from resizing the text area */
+    margin-bottom: 30px; /* Space before the submit button */
+    flex-grow: 1; /* Allows the textarea to expand with the content area */
+}
+
+.complaintFeedbackInput::placeholder {
+    color: #707a94; /* Color of the placeholder text */
+}
+
+/* --- Submit Button Styles --- */
+.complaintSubmitButton {
+    /* Gradient from your image (dark blue to bright blue) */
+    background: linear-gradient(90deg, #106EEA 0%, #00BFFF 100%); 
+    color: white;
+    border: none;
+    border-radius: 30px; /* Rounded pill shape */
+    padding: 15px 0;
+    font-size: 18px;
+    font-weight: bold;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); /* Subtle text shadow */
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    width: 100%; /* Full width */
+    max-width: 90%; /* Keep it slightly narrower than the modal content */
+    align-self: center; /* Center the button */
+    margin-top: auto; /* Pushes the button to the very bottom */
+}
+
+.complaintSubmitButton:hover {
+    opacity: 0.9;
+}
+
+
+/* ================================================================================= */
+
+/* Modal Backdrop and Basic Structure */
+.topupModalBackdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7); /* Semi-transparent black backdrop */
+    z-index: 1000; /* Ensure it's on top of everything */
+    display: flex;
+    justify-content: center; /* Center the modal horizontally */
+    align-items: flex-start; /* Start modal from the top */
+    overflow-y: auto; /* Allow scrolling for long content */
+    padding: 0;
+}
+
+.topupHidden {
+    display: none; /* Class to hide the modal initially */
+}
+
+.topupModalContent {
+      background-color: #121212;
+    color: #ffffff;
+    width: 100%;
+    max-width: 500px;
+    min-height: 90%;
+    padding: 0;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
+    margin-top: 40px;
+}
+
+/* Header Styling */
+.topupModalHeader {
+    background-color: #0d47a1; /* Dark blue background for header */
+    color: white;
+    padding: 15px 10px;
+    display: flex;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.topupModalCloseButton {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 0 10px;
+}
+
+.topupModalTitle {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 500;
+    flex-grow: 1;
+    text-align: center;
+    padding-right: 40px; /* Space to balance the close button */
+}
+
+/* Total Results Styling */
+.topupTotalResults {
+    padding: 10px 15px;
+    font-size: 14px;
+    color: #cccccc;
+    margin: 0;
+}
+
+/* Transaction Card Styling */
+.topupTransactionList {
+    padding: 0 15px 15px 15px; /* Padding around the list */
+}
+
+.topupTransactionCard {
+    background-color: #1a1a1a; /* Slightly lighter dark background for the card */
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.topupTransactionRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.topupTransactionLabel {
+    font-size: 14px;
+    font-weight: normal;
+    color: #cccccc;
+}
+
+.topupTransactionDate {
+    font-size: 14px;
+    font-weight: normal;
+    color: #bbdefb; /* Light blue for the date */
+}
+
+.topupUserDetailRow {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    border-top: 1px solid #333333;
+    padding-top: 8px;
+    display: flex;
+}
+
+.topupUserColumn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.topupToColumn {
+    text-align: right;
+}
+
+.topupUserLabel {
+    font-size: 12px;
+    color: #9e9e9e;
+    text-transform: uppercase;
+}
+
+.topupUserName {
+    font-size: 15px;
+    font-weight: 500;
+    color: #ffffff;
+    margin-top: 3px;
+}
+
+.topupPointsRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 8px;
+    border-top: 1px solid #333333;
+}
+
+.topupPointsValue {
+    font-size: 16px;
+    color: #cccccc;
+}
+
+.topupCrValue {
+    font-size: 18px;
+    font-weight: bold;
+    color: #81c784; /* Green color for the 'Cr' value */
+}
+
+
+/* ======================================= */
+
+
+/* Modal Backdrop and Basic Structure */
+.lockerModalBackdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7); /* Dark semi-transparent backdrop */
+    z-index: 1000;
+    display: flex;
+    justify-content: center; /* Center horizontally */
+    align-items: center; /* Center vertically */
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.lockerHidden {
+    display: none; /* Class to hide the modal initially */
+}
+
+.lockerModalContent {
+    background-color: #0b2245; /* Deep blue background matching the image */
+    color: #ffffff;
+    width: 95%; /* Adjust width for small screens */
+    max-width: 800px; /* Non-full-width: Max width for larger screens */
+    border-radius: 8px; /* Slight rounding of corners (optional) */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+/* Header Styling */
+.lockerModalHeader {
+    background-color: #0b2245; /* Same as content background for seamless look */
+    color: white;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #1a3a60;
+}
+
+.lockerModalCloseButton {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    padding-right: 15px;
+}
+
+.lockerModalTitle {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+/* Form Styling */
+.lockerFormContainer {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+}
+
+.lockerInputRow {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 15px;
+}
+
+.lockerInputGroup {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.lockerLabel {
+    display: none; /* Labels are not visible in the image, relying on placeholder */
+}
+
+.lockerInput {
+    background-color: #0d2a55; /* Slightly lighter blue for input fields */
+    border: 1px solid #1a3a60;
+    color: white;
+    padding: 12px 15px;
+    border-radius: 4px;
+    font-size: 14px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.lockerInput::placeholder {
+    color: #9e9e9e;
+}
+
+/* IMEI Input with Scan Button */
+.lockerImeiInputWrapper {
+    display: flex;
+    align-items: stretch;
+    background-color: #0d2a55;
+    border: 1px solid #1a3a60;
+    border-radius: 4px;
+}
+
+.lockerImeiInputWrapper .lockerImeiInput {
+    flex-grow: 1;
+    border: none;
+    background: none;
+}
+
+.lockerScanButton {
+    background-color: transparent;
+    border: none;
+    color: #4a75b6; /* Blue text color for 'Scan' */
+    padding: 0 15px;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: bold;
+}
+
+.lockerScanButton i {
+    font-size: 14px;
+}
+
+/* Terms and Condition Checkbox */
+.lockerTermsCheck {
+    display: flex;
+    align-items: center;
+    margin-top: 10px;
+    margin-bottom: 30px;
+}
+
+.lockerCheckbox {
+    /* Basic styling for checkbox to look decent */
+    margin-right: 10px;
+    accent-color: #3b82f6;
+}
+
+.lockerTermsLabel {
+    font-size: 14px;
+    color: #cccccc;
+}
+
+/* Submit Button */
+.lockerSubmitButtonContainer {
+    display: flex;
+    justify-content: flex-end; /* Align button to the right */
+    padding-top: 15px;
+}
+
+.lockerSubmitButton {
+    background-color: #3b82f6; /* Bright blue button color */
+    color: white;
+    border: none;
+    padding: 12px 35px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.2s;
+}
+
+.lockerSubmitButton:hover {
+    background-color: #2563eb;
+}
+
+/* Responsive adjustments for mobile */
+@media (max-width: 600px) {
+    .lockerInputRow {
+        flex-direction: column;
+        gap: 0;
+    }
+    .lockerInputGroup {
+        margin-bottom: 15px;
+    }
+    .lockerSubmitButtonContainer {
+        justify-content: center; /* Center button on small screens */
+    }
+    .lockerModalContent {
+        min-height: 100%;
+        max-width: 100%;
+        border-radius: 0;
+    }
+    .lockerModalBackdrop {
+        align-items: flex-start;
+        padding: 0;
+    }
+}
